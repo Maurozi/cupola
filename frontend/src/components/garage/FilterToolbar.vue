@@ -15,7 +15,11 @@
           "
           @click="selectClass(cls.key)"
         >
-          <ClassIcon v-if="cls.key !== 'ALL'" :type="cls.key" />
+          <ClassIcon
+            v-if="cls.key !== 'ALL'"
+            :type="cls.key"
+            :color-class="filters.classType === cls.key ? 'text-[#0b0b0c]' : 'text-[#DFD9B7]'"
+          />
           <span>{{ cls.label }}</span>
         </button>
       </div>

@@ -228,6 +228,42 @@ func (c *Client) FetchTankStats(ctx context.Context, realm string, accountID int
 	return env.Data[strconv.FormatInt(accountID, 10)], nil
 }
 
+// BuildAuthLoginURL returns the Wargaming OpenID login URL for the given realm and redirect URI.
+func (c *Client) BuildAuthLoginURL(realm, redirectURI string) string {
+	r := NormalizeRealm(realm)
+	q := url.Values{}
+	q.Set("application_id", c.appID)
+	q.Set("redirect_uri", redirectURI)
+	q.Set("display", "page")
+	return fmt.Sprintf("https://api.worldoftanks.%s/wot/auth/login/?%s", r, q.Encode())
+}
+
+// LogoutAuthToken invalidates a Wargaming access_token via /wot/auth/logout/.
+func (c *Client) LogoutAuthToken(ctx context.Context, realm, accessToken string) error {
+	if strings.TrimSpace(accessToken) == "" {
+		return nil
+	}
+	r := NormalizeRealm(realm)
+	form := url.Values{}
+	form.Set("application_id", c.appID)
+	form.Set("access_token", accessToken)
+
+	endpoint := fmt.Sprintf("https://api.worldoftanks.%s/wot/auth/logout/", r)
+	req, err := http.NewRequestWithContext(ctx, http.MethodPost, endpoint, strings.NewReader(form.Encode()))
+	if err != nil {
+		return err
+	}
+	req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+	req.Header.Set("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
+
+	resp, err := c.httpClient.Do(req)
+	if err != nil {
+		return err
+	}
+	defer resp.Body.Close()
+	return nil
+}
+
 // FetchClanInfo fetches clan tag and name from /wgn/clans/info/.
 func (c *Client) FetchClanInfo(ctx context.Context, realm string, clanID int64) (*ClanInfo, error) {
 	q := url.Values{}

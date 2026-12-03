@@ -21,7 +21,7 @@ func main() {
 	wgClient := wg.NewClient(cfg.WGAppID)
 	encService := service.NewEncyclopediaService(wgClient)
 	commanderService := service.NewCommanderService(wgClient, encService)
-	api := handlers.NewAPI(encService, commanderService)
+	api := handlers.NewAPI(wgClient, encService, commanderService)
 
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /api/health", api.Health)
@@ -32,6 +32,8 @@ func main() {
 	mux.HandleFunc("GET /api/commander/{realm}/{nickname}/telemetry", api.GetCommanderTelemetry)
 	mux.HandleFunc("GET /api/random-commander/{realm}", api.GetRandomCommander)
 	mux.HandleFunc("GET /api/render-proxy", api.RenderProxy)
+	mux.HandleFunc("GET /api/auth/login-url", api.GetAuthLoginURL)
+	mux.HandleFunc("POST /api/auth/logout", api.PostAuthLogout)
 
 	server := &http.Server{
 		Addr:              ":" + cfg.Port,
@@ -58,7 +60,7 @@ func main() {
 func corsMiddleware(allowedOrigin string, next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Access-Control-Allow-Origin", allowedOrigin)
-		w.Header().Set("Access-Control-Allow-Methods", "GET, OPTIONS")
+		w.Header().Set("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
 		w.Header().Set("Access-Control-Allow-Headers", "Content-Type")
 		if r.Method == http.MethodOptions {
 			w.WriteHeader(http.StatusNoContent)

@@ -10,18 +10,21 @@ import (
 	"time"
 
 	"cupola/backend/internal/service"
+	"cupola/backend/internal/wg"
 )
 
 // API bundles HTTP handlers for the Cupola backend.
 type API struct {
+	wgClient  *wg.Client
 	enc       *service.EncyclopediaService
 	commander *service.CommanderService
 	imgClient *http.Client
 }
 
 // NewAPI constructs an API handler group.
-func NewAPI(enc *service.EncyclopediaService, commander *service.CommanderService) *API {
+func NewAPI(wgClient *wg.Client, enc *service.EncyclopediaService, commander *service.CommanderService) *API {
 	return &API{
+		wgClient:  wgClient,
 		enc:       enc,
 		commander: commander,
 		imgClient: &http.Client{Timeout: 15 * time.Second},
@@ -128,6 +131,34 @@ func (a *API) GetRandomCommander(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]string{"nickname": nickname})
+}
+
+// GetAuthLoginURL handles GET /api/auth/login-url?realm=eu&redirect_uri=...
+func (a *API) GetAuthLoginURL(w http.ResponseWriter, r *http.Request) {
+	realm := r.URL.Query().Get("realm")
+	redirectURI := strings.TrimSpace(r.URL.Query().Get("redirect_uri"))
+	if redirectURI == "" {
+		writeError(w, http.StatusBadRequest, "redirect_uri is required")
+		return
+	}
+	parsed, err := url.Parse(redirectURI)
+	if err != nil || (parsed.Scheme != "https" && parsed.Scheme != "http") || parsed.Host == "" {
+		writeError(w, http.StatusBadRequest, "Invalid redirect_uri")
+		return
+	}
+	loginURL := a.wgClient.BuildAuthLoginURL(realm, redirectURI)
+	writeJSON(w, http.StatusOK, map[string]string{"url": loginURL})
+}
+
+// PostAuthLogout handles POST /api/auth/logout.
+func (a *API) PostAuthLogout(w http.ResponseWriter, r *http.Request) {
+	var body struct {
+		Realm       string `json:"realm"`
+		AccessToken string `json:"accessToken"`
+	}
+	_ = json.NewDecoder(r.Body).Decode(&body)
+	_ = a.wgClient.LogoutAuthToken(r.Context(), body.Realm, body.AccessToken)
+	writeJSON(w, http.StatusOK, map[string]string{"status": "ok"})
 }
 
 // RenderProxy handles GET /api/render-proxy?url=... for strict *.wgcdn.co images so <canvas> alpha-trim works without CORS taint.

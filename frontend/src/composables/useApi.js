@@ -45,6 +45,20 @@ export function useApi() {
     buildRenderProxyUrl(imageUrl) {
       if (!imageUrl) return ''
       return `${API_BASE}/api/render-proxy?url=${encodeURIComponent(imageUrl)}`
+    },
+
+    getAuthLoginUrl(realm = 'eu', redirectUri) {
+      return requestJson(
+        `/api/auth/login-url?realm=${encodeURIComponent(realm)}&redirect_uri=${encodeURIComponent(redirectUri)}`
+      )
+    },
+
+    async logoutAuth(realm, accessToken) {
+      await fetch(`${API_BASE}/api/auth/logout`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ realm, accessToken })
+      }).catch(() => {})
     }
   }
 }

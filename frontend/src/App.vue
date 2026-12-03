@@ -9,6 +9,7 @@ import { onMounted } from 'vue'
 import AppHeader from '@/components/layout/AppHeader.vue'
 import ToastNotification from '@/components/layout/ToastNotification.vue'
 import { loadSavedGarageSession, useGarage } from '@/composables/useGarage'
+import { loadSavedAuthSession } from '@/composables/useAuth'
 import { useMetaIcons } from '@/composables/useMetaIcons'
 import { loadSavedRatings } from '@/composables/useRatings'
 
@@ -16,6 +17,7 @@ const { wgNickname, wgRealm, lastSyncedAt, syncPersonalGarage, fetchTankopediaVe
 const { loadMetaIcons } = useMetaIcons()
 
 onMounted(() => {
+  loadSavedAuthSession()
   loadSavedRatings()
   loadSavedGarageSession()
   loadMetaIcons(wgRealm.value)
