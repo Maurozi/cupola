@@ -1,0 +1,161 @@
+<template>
+  <section class="bg-garage-panel/90 backdrop-blur-md rounded-xl p-4 space-y-3.5">
+    <!-- Top Row: Class Filter Pills + Search Box -->
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-1.5">
+        <button
+          v-for="cls in VEHICLE_CLASSES"
+          :key="cls.key"
+          type="button"
+          class="px-2.5 py-1.5 rounded-lg text-xs transition flex items-center gap-1.5"
+          :class="
+            filters.classType === cls.key
+              ? 'bg-white text-[#0b0b0c] font-semibold'
+              : 'bg-[#0b0b0c] hover:bg-[#17171b] text-zinc-400 hover:text-white font-medium'
+          "
+          @click="selectClass(cls.key)"
+        >
+          <ClassIcon v-if="cls.key !== 'ALL'" :type="cls.key" />
+          <span>{{ cls.label }}</span>
+        </button>
+      </div>
+
+      <div class="relative w-full lg:w-72">
+        <svg
+          class="w-4 h-4 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+          />
+        </svg>
+        <input
+          v-model="filters.search"
+          type="text"
+          placeholder="Search tanks..."
+          class="w-full bg-[#0b0b0c] rounded-lg pl-9 pr-8 py-1.5 text-sm text-white placeholder-zinc-500 focus:outline-none"
+        />
+        <button
+          v-if="filters.search"
+          type="button"
+          class="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-white text-xs"
+          @click="filters.search = ''"
+        >
+          ✕
+        </button>
+      </div>
+    </div>
+
+    <!-- Bottom Row: Tier, Nation, Category, Tier Grade, Sort -->
+    <div class="pt-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-2.5">
+        <div class="flex items-center gap-1.5">
+          <label for="tierFilter" class="text-xs text-garage-muted">Tier:</label>
+          <select
+            id="tierFilter"
+            v-model="filters.tier"
+            class="bg-[#0b0b0c] rounded-lg px-2.5 py-1.5 text-xs text-zinc-200 focus:outline-none"
+            @change="handleServerFilterChange"
+          >
+            <option value="ALL">All Tiers</option>
+            <option v-for="t in [11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1]" :key="t" :value="String(t)">
+              Tier {{ TIER_ROMAN[t] }}
+            </option>
+          </select>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <label for="nationFilter" class="text-xs text-garage-muted">Nation:</label>
+          <select
+            id="nationFilter"
+            v-model="filters.nation"
+            class="bg-[#0b0b0c] rounded-lg px-2.5 py-1.5 text-xs text-zinc-200 focus:outline-none"
+            @change="handleServerFilterChange"
+          >
+            <option value="ALL">All Nations</option>
+            <option v-for="(info, key) in NATIONS" :key="key" :value="key">
+              {{ info.label }}
+            </option>
+          </select>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <label for="statusFilter" class="text-xs text-garage-muted">Category:</label>
+          <select
+            id="statusFilter"
+            v-model="filters.status"
+            class="bg-[#0b0b0c] rounded-lg px-2.5 py-1.5 text-xs text-zinc-200 focus:outline-none"
+          >
+            <option value="ALL">All Categories</option>
+            <option value="TECH_TREE">Tech Tree</option>
+            <option value="PREMIUM">Premium Tanks</option>
+            <option value="REWARD">Reward Tanks</option>
+          </select>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <label for="ratingFilter" class="text-xs text-garage-muted">Grade:</label>
+          <select
+            id="ratingFilter"
+            v-model="filters.rating"
+            class="bg-[#0b0b0c] rounded-lg px-2.5 py-1.5 text-xs text-zinc-200 focus:outline-none"
+          >
+            <option value="ALL">All Vehicles</option>
+            <option value="RATED">Ranked Only</option>
+            <option value="UNRATED">Unranked Only</option>
+            <option v-for="g in TIER_GRADES" :key="g" :value="g">
+              {{ g }} Tier ({{ TIER_META[g].word }})
+            </option>
+          </select>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3 ml-auto">
+        <span class="text-xs text-garage-muted">
+          Showing {{ filteredTanks.length }} {{ filteredTanks.length === 1 ? 'tank' : 'tanks' }}
+        </span>
+        <div class="flex items-center gap-1.5">
+          <label for="sortSelect" class="text-xs text-garage-muted">Sort:</label>
+          <select
+            id="sortSelect"
+            v-model="filters.sort"
+            class="bg-[#0b0b0c] rounded-lg px-2.5 py-1.5 text-xs text-zinc-200 focus:outline-none"
+          >
+            <option value="rating_desc">Highest Tier First (S → F)</option>
+            <option value="rating_asc">Lowest Tier First (F → S)</option>
+            <option value="tier_desc">Vehicle Tier (X → I)</option>
+            <option value="battles_desc">Most Battles Played</option>
+            <option value="winrate_desc">Win Rate (High → Low)</option>
+            <option value="dpg_desc">Avg Damage (High → Low)</option>
+            <option value="name_asc">Name (A → Z)</option>
+            <option value="hp_desc">Hit Points (High → Low)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </section>
+</template>
+
+<script setup>
+import ClassIcon from '@/components/layout/ClassIcon.vue'
+import { NATIONS, TIER_GRADES, TIER_META, TIER_ROMAN, VEHICLE_CLASSES } from '@/constants/wot'
+import { useGarage } from '@/composables/useGarage'
+
+const { filters, filteredTanks, wgNickname, fetchTankopediaVehicles } = useGarage()
+
+function selectClass(classKey) {
+  filters.classType = classKey
+  handleServerFilterChange()
+}
+
+function handleServerFilterChange() {
+  if (!wgNickname.value) {
+    fetchTankopediaVehicles(false)
+  }
+}
+</script>

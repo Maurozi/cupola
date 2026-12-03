@@ -1,0 +1,164 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  background-color: #0b0b0c;
+  color: #ededef;
+  font-family: 'Inter', sans-serif;
+}
+
+h1, .font-large-header,
+h2, h3, .font-medium-header {
+  font-family: 'Inter', sans-serif;
+}
+
+.tank-card {
+  background-color: rgba(17, 17, 19, 0.92);
+  backdrop-filter: blur(8px);
+  border-radius: 0.75rem;
+  transition: background-color 0.15s ease;
+}
+
+.tank-card:hover {
+  background-color: rgba(22, 22, 26, 0.96);
+}
+
+.tier-btn {
+  transition: background-color 0.12s ease, color 0.12s ease, transform 0.12s ease;
+}
+
+.tier-btn:hover {
+  transform: scale(1.08);
+}
+
+.tier-row-dropzone.drag-over {
+  background-color: #18181c;
+}
+
+.stat-spec-column-title {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.75rem;
+}
+
+.stat-spec-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  font-size: 0.8125rem;
+  line-height: 1.7;
+}
+
+.stat-spec-row.indent {
+  padding-left: 0.65rem;
+}
+
+.stat-spec-label {
+  color: #8a8a93;
+  flex-shrink: 0;
+}
+
+.stat-spec-dots {
+  flex: 1;
+  border-bottom: 1px dotted #3f3f46;
+  min-width: 0.5rem;
+  margin-bottom: 0.15rem;
+  opacity: 0.85;
+}
+
+.stat-spec-value {
+  color: #ededef;
+  font-weight: 600;
+  text-align: right;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.tank-detail-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  border-radius: 0.75rem;
+}
+
+@media (min-width: 1024px) {
+  .tank-detail-hero {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 2rem 2.5rem;
+  }
+}
+
+.tank-detail-hero-content {
+  flex: 1 1 18rem;
+  min-width: 0;
+  max-width: 36rem;
+}
+
+.tank-detail-hero-visual {
+  flex: 0 1 auto;
+  min-width: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  user-select: none;
+  line-height: 0;
+}
+
+@media (min-width: 1024px) {
+  .tank-detail-hero-visual {
+    flex: 1 1 52%;
+    width: auto;
+    justify-content: flex-end;
+    margin-top: 0.25rem;
+  }
+}
+
+.tank-detail-hero-visual-frame {
+  overflow: hidden;
+  width: 100%;
+  max-width: 34rem;
+  margin-left: auto;
+  margin-right: auto;
+  min-height: 11rem;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+@media (min-width: 1024px) {
+  .tank-detail-hero-visual-frame {
+    margin-right: 0;
+    max-width: min(100%, 38rem);
+    min-height: 13rem;
+  }
+}
+
+/* Fallback crop while full PNG loads / before alpha trim */
+.tank-detail-hero-visual-frame img {
+  display: block;
+  opacity: 1;
+  filter: drop-shadow(0 20px 44px rgba(0, 0, 0, 0.5));
+  width: 138%;
+  max-width: none;
+  height: clamp(11rem, 34vw, 22rem);
+  object-fit: contain;
+  object-position: left center;
+  transform: scale(1.08);
+  transform-origin: left center;
+}
+
+.tank-detail-hero-visual-frame img.tank-detail-hero-img-trimmed {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  max-height: min(72vh, 30rem);
+  transform: none;
+  object-position: center center;
+}
