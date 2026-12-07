@@ -1,12 +1,15 @@
 <template>
-  <main class="relative z-10 flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-7 space-y-6">
+  <main class="relative z-10 flex-1 w-full px-4 sm:px-6 lg:px-8 py-7 space-y-6">
     <div class="flex items-center justify-between gap-3 flex-wrap">
       <button
         type="button"
-        class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[#141417] hover:bg-[#1c1c21] text-zinc-200 transition"
+        class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[#141417] hover:bg-[#1c1c21] text-zinc-200 transition inline-flex items-center gap-1.5"
         @click="goBack"
       >
-        ← Back to garage
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+        </svg>
+        <span>Back to garage</span>
       </button>
       <span v-if="activeTank" class="text-[11px] text-zinc-500 font-mono">
         #{{ activeTank.tankId || activeTank.id }}

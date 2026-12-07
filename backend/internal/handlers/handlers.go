@@ -9,6 +9,7 @@ import (
 	"strings"
 	"time"
 
+	"cupola/backend/internal/calendar"
 	"cupola/backend/internal/service"
 	"cupola/backend/internal/wg"
 )
@@ -18,15 +19,17 @@ type API struct {
 	wgClient  *wg.Client
 	enc       *service.EncyclopediaService
 	commander *service.CommanderService
+	calendar  *calendar.Service
 	imgClient *http.Client
 }
 
 // NewAPI constructs an API handler group.
-func NewAPI(wgClient *wg.Client, enc *service.EncyclopediaService, commander *service.CommanderService) *API {
+func NewAPI(wgClient *wg.Client, enc *service.EncyclopediaService, commander *service.CommanderService, cal *calendar.Service) *API {
 	return &API{
 		wgClient:  wgClient,
 		enc:       enc,
 		commander: commander,
+		calendar:  cal,
 		imgClient: &http.Client{Timeout: 15 * time.Second},
 	}
 }

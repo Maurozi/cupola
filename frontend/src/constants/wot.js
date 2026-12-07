@@ -70,9 +70,7 @@ export const TIER_ROMAN = {
 }
 
 export const REALMS = [
-  { value: 'eu', label: 'EU' },
-  { value: 'com', label: 'NA' },
-  { value: 'asia', label: 'ASIA' }
+  { value: 'eu', label: 'EU' }
 ]
 
 export const VEHICLE_CLASSES = [

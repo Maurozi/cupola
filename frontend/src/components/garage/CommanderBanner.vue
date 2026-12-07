@@ -8,19 +8,14 @@
           </span>
         </div>
         <div>
-          <div class="flex items-center gap-2">
-            <h2 class="font-large-header text-xl font-semibold text-white tracking-tight">
-              {{ commanderProfile.nickname }}
-            </h2>
-            <span class="text-[10px] px-1.5 py-0.5 rounded bg-[#17171b] text-zinc-400">
-              {{ (commanderProfile.realm || 'EU').toUpperCase() }}
-            </span>
-          </div>
+          <h2 class="font-large-header text-xl font-semibold text-white tracking-tight">
+            {{ commanderProfile.nickname }}
+          </h2>
           <p class="text-xs text-garage-muted">
             {{
               commanderProfile.clanName
-                ? `${commanderProfile.clanName} • Public Service Record`
-                : 'Independent Commander • Public Service Record'
+                ? `${commanderProfile.clanName} • Public service record`
+                : 'Independent commander • Public service record'
             }}
           </p>
         </div>

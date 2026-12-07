@@ -28,28 +28,14 @@ func NewClient(appID string) *Client {
 	}
 }
 
-// NormalizeRealm ensures the realm is one of eu, com, asia.
-func NormalizeRealm(realm string) string {
-	switch strings.ToLower(strings.TrimSpace(realm)) {
-	case "com", "na":
-		return "com"
-	case "asia", "sg":
-		return "asia"
-	default:
-		return "eu"
-	}
+// NormalizeRealm restricts all Wargaming API calls to EU.
+func NormalizeRealm(_ string) string {
+	return "eu"
 }
 
-// CdnRealmSlug maps API realm to wgcdn subdomain slug.
-func CdnRealmSlug(realm string) string {
-	switch NormalizeRealm(realm) {
-	case "com":
-		return "na"
-	case "asia":
-		return "sg"
-	default:
-		return "eu"
-	}
+// CdnRealmSlug maps API realm to wgcdn subdomain slug (EU only).
+func CdnRealmSlug(_ string) string {
+	return "eu"
 }
 
 func (c *Client) getJSON(ctx context.Context, realm, path string, query url.Values, out any) error {
@@ -282,4 +268,32 @@ func (c *Client) FetchClanInfo(ctx context.Context, realm string, clanID int64) 
 		return nil, fmt.Errorf("clan not found")
 	}
 	return &info, nil
+}
+
+// VerifyAccessToken validates a Wargaming access_token against /wot/account/info/ by checking
+// that the private block is returned for the given account_id.
+func (c *Client) VerifyAccessToken(ctx context.Context, realm string, accountID int64, accessToken string) (bool, error) {
+	if accountID <= 0 || strings.TrimSpace(accessToken) == "" {
+		return false, nil
+	}
+	q := url.Values{}
+	q.Set("account_id", strconv.FormatInt(accountID, 10))
+	q.Set("access_token", strings.TrimSpace(accessToken))
+	q.Set("fields", "account_id,private.gold")
+
+	var env Envelope[map[string]struct {
+		AccountID int64           `json:"account_id"`
+		Private   json.RawMessage `json:"private"`
+	}]
+	if err := c.getJSON(ctx, realm, "/wot/account/info/", q, &env); err != nil {
+		return false, err
+	}
+	if env.Status != "ok" {
+		return false, nil
+	}
+	item, ok := env.Data[strconv.FormatInt(accountID, 10)]
+	if !ok || len(item.Private) == 0 || string(item.Private) == "null" {
+		return false, nil
+	}
+	return true, nil
 }

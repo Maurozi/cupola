@@ -10,36 +10,20 @@
     </div>
 
     <div class="flex flex-wrap items-center gap-2">
-      <select
-        v-model="realmInput"
-        class="bg-[#0b0b0c] rounded-lg px-2.5 py-1.5 text-xs text-zinc-200 focus:outline-none"
-      >
-        <option v-for="r in REALMS" :key="r.value" :value="r.value">{{ r.label }}</option>
-      </select>
-
       <input
         v-model="nicknameInput"
         type="text"
-        placeholder="Enter WoT Nickname..."
+        placeholder="Enter WoT nickname..."
         class="bg-[#0b0b0c] rounded-lg px-3 py-1.5 text-xs text-white placeholder-zinc-500 focus:outline-none w-48"
         @keydown.enter="handleLoadCommander"
       />
 
       <button
         type="button"
-        title="Pick a random real commander"
-        class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[#0b0b0c] hover:bg-[#17171b] text-zinc-200 transition"
-        @click="handleRandom"
-      >
-        🎲 Random
-      </button>
-
-      <button
-        type="button"
         class="px-4 py-1.5 rounded-lg text-xs font-semibold bg-white hover:bg-zinc-200 text-[#0b0b0c] transition"
         @click="handleLoadCommander"
       >
-        Load Commander
+        Load commander
       </button>
 
       <button
@@ -47,7 +31,7 @@
         class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[#0b0b0c] hover:bg-[#17171b] text-zinc-300 transition"
         @click="handleAllTanks"
       >
-        All Tanks
+        All tanks
       </button>
     </div>
   </section>
@@ -55,28 +39,19 @@
 
 <script setup>
 import { ref, watch } from 'vue'
-import { REALMS } from '@/constants/wot'
+import { DEFAULT_WG_REALM } from '@/constants/wot'
 import { useGarage } from '@/composables/useGarage'
 
-const { wgNickname, wgRealm, syncPersonalGarage, loadRandomCommander, loadAllTanks } = useGarage()
+const { wgNickname, syncPersonalGarage, loadAllTanks } = useGarage()
 
 const nicknameInput = ref(wgNickname.value)
-const realmInput = ref(wgRealm.value)
 
 watch(wgNickname, (val) => {
   nicknameInput.value = val
 })
-watch(wgRealm, (val) => {
-  realmInput.value = val
-})
 
 function handleLoadCommander() {
-  syncPersonalGarage(nicknameInput.value, realmInput.value, false)
-}
-
-async function handleRandom() {
-  const picked = await loadRandomCommander(realmInput.value)
-  if (picked) nicknameInput.value = picked
+  syncPersonalGarage(nicknameInput.value, DEFAULT_WG_REALM, false)
 }
 
 function handleAllTanks() {

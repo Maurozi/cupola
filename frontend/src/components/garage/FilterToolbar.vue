@@ -66,7 +66,7 @@
             class="bg-[#0b0b0c] rounded-lg px-2.5 py-1.5 text-xs text-zinc-200 focus:outline-none"
             @change="handleServerFilterChange"
           >
-            <option value="ALL">All Tiers</option>
+            <option value="ALL">All tiers</option>
             <option v-for="t in [11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1]" :key="t" :value="String(t)">
               Tier {{ TIER_ROMAN[t] }}
             </option>
@@ -81,7 +81,7 @@
             class="bg-[#0b0b0c] rounded-lg px-2.5 py-1.5 text-xs text-zinc-200 focus:outline-none"
             @change="handleServerFilterChange"
           >
-            <option value="ALL">All Nations</option>
+            <option value="ALL">All nations</option>
             <option v-for="(info, key) in NATIONS" :key="key" :value="key">
               {{ info.label }}
             </option>
@@ -95,10 +95,10 @@
             v-model="filters.status"
             class="bg-[#0b0b0c] rounded-lg px-2.5 py-1.5 text-xs text-zinc-200 focus:outline-none"
           >
-            <option value="ALL">All Categories</option>
-            <option value="TECH_TREE">Tech Tree</option>
-            <option value="PREMIUM">Premium Tanks</option>
-            <option value="REWARD">Reward Tanks</option>
+            <option value="ALL">All categories</option>
+            <option value="TECH_TREE">Tech tree</option>
+            <option value="PREMIUM">Premium tanks</option>
+            <option value="REWARD">Reward tanks</option>
           </select>
         </div>
 
@@ -109,9 +109,9 @@
             v-model="filters.rating"
             class="bg-[#0b0b0c] rounded-lg px-2.5 py-1.5 text-xs text-zinc-200 focus:outline-none"
           >
-            <option value="ALL">All Vehicles</option>
-            <option value="RATED">Ranked Only</option>
-            <option value="UNRATED">Unranked Only</option>
+            <option value="ALL">All vehicles</option>
+            <option value="RATED">Ranked only</option>
+            <option value="UNRATED">Unranked only</option>
             <option v-for="g in TIER_GRADES" :key="g" :value="g">
               {{ g }} Tier ({{ TIER_META[g].word }})
             </option>
@@ -130,14 +130,14 @@
             v-model="filters.sort"
             class="bg-[#0b0b0c] rounded-lg px-2.5 py-1.5 text-xs text-zinc-200 focus:outline-none"
           >
-            <option value="rating_desc">Highest Tier First (S → F)</option>
-            <option value="rating_asc">Lowest Tier First (F → S)</option>
-            <option value="tier_desc">Vehicle Tier (X → I)</option>
-            <option value="battles_desc">Most Battles Played</option>
-            <option value="winrate_desc">Win Rate (High → Low)</option>
-            <option value="dpg_desc">Avg Damage (High → Low)</option>
+            <option value="rating_desc">Highest tier first (S → F)</option>
+            <option value="rating_asc">Lowest tier first (F → S)</option>
+            <option value="tier_desc">Vehicle tier (X → I)</option>
+            <option value="battles_desc">Most battles played</option>
+            <option value="winrate_desc">Win rate (high → low)</option>
+            <option value="dpg_desc">Avg damage (high → low)</option>
             <option value="name_asc">Name (A → Z)</option>
-            <option value="hp_desc">Hit Points (High → Low)</option>
+            <option value="hp_desc">Hit points (high → low)</option>
           </select>
         </div>
       </div>

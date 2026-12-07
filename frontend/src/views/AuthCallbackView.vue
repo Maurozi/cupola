@@ -1,5 +1,5 @@
 <template>
-  <main class="relative z-10 flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 flex items-center justify-center">
+  <main class="relative z-10 flex-1 w-full px-4 sm:px-6 lg:px-8 py-12 flex items-center justify-center">
     <div v-if="errorMsg" class="bg-garage-panel/90 backdrop-blur-md rounded-xl p-8 max-w-md w-full text-center space-y-4">
       <h2 class="font-large-header text-xl font-semibold text-white">Wargaming login failed</h2>
       <p class="text-xs text-red-400">{{ errorMsg }}</p>
@@ -7,7 +7,7 @@
         to="/garage"
         class="inline-block px-4 py-2 rounded-lg text-xs font-semibold bg-white hover:bg-zinc-200 text-[#0b0b0c] transition"
       >
-        Back to Garage
+        Back to garage
       </router-link>
     </div>
 

@@ -1,8 +1,7 @@
 <template>
-  <main class="relative z-10 flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-7 space-y-6">
+  <main class="relative z-10 flex-1 w-full px-4 sm:px-6 lg:px-8 py-7 space-y-6">
     <CommanderSelector />
     <CommanderBanner />
-    <GarageStatsStrip />
     <FilterToolbar />
 
     <LoadingSpinner v-if="isLoading" :text="loadingText" />
@@ -10,7 +9,7 @@
     <template v-else-if="filteredTanks.length > 0">
       <section
         v-if="mode === 'grid'"
-        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"
+        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-4"
       >
         <TankCard
           v-for="tank in filteredTanks"
@@ -42,7 +41,6 @@ import { computed, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import CommanderSelector from '@/components/garage/CommanderSelector.vue'
 import CommanderBanner from '@/components/garage/CommanderBanner.vue'
-import GarageStatsStrip from '@/components/garage/GarageStatsStrip.vue'
 import FilterToolbar from '@/components/garage/FilterToolbar.vue'
 import TankCard from '@/components/garage/TankCard.vue'
 import TierBoardRow from '@/components/garage/TierBoardRow.vue'

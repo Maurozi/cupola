@@ -1,0 +1,554 @@
+{
+  "nextId": 23,
+  "entries": [
+    {
+      "id": 1,
+      "type": "event",
+      "subtype": "holiday_ops",
+      "title": "Holiday Ops 2027",
+      "summary": "Festive Village hosted by Steve Buscemi: 28 daily challenge cards (56 missions), free Tier III Panzerjäger I mit 7,5 cm, and Freya the Husky.",
+      "rewards": [
+        {
+          "label": "Panzerjäger I mit 7,5 cm"
+        },
+        {
+          "label": "Steve Buscemi Commander"
+        },
+        {
+          "label": "Freya the Husky"
+        }
+      ],
+      "startsAt": "2026-12-05T06:00:00Z",
+      "endsAt": "2027-01-11T06:00:00Z",
+      "realms": [
+        "eu"
+      ],
+      "sourceUrl": "https://worldoftanks.eu/en/news/general-news/holiday-ops-2027/",
+      "sourceName": "World of Tanks EU",
+      "status": "confirmed",
+      "confidence": "official",
+      "externalKey": "wot-eu:holiday-ops-2027",
+      "createdAt": "2026-12-07T11:10:12.4344575Z",
+      "updatedAt": "2026-12-07T11:10:12.4344575Z"
+    },
+    {
+      "id": 2,
+      "type": "event",
+      "subtype": "advent_calendar",
+      "title": "Advent Calendar 2026",
+      "summary": "Open daily Advent Calendar doors throughout December. Opening 12 doors by December 31 awards a free Large Box.",
+      "rewards": [
+        {
+          "label": "Daily Festive Gifts"
+        },
+        {
+          "label": "Free Large Box (12 Doors)"
+        }
+      ],
+      "startsAt": "2026-12-01T06:00:00Z",
+      "endsAt": "2026-12-31T23:59:00Z",
+      "realms": [
+        "eu"
+      ],
+      "sourceUrl": "https://worldoftanks.eu/en/news/general-news/advent-calendar-2026/",
+      "sourceName": "World of Tanks EU",
+      "status": "confirmed",
+      "confidence": "official",
+      "externalKey": "wot-eu:advent-calendar-2026",
+      "createdAt": "2026-12-07T11:10:12.436778Z",
+      "updatedAt": "2026-12-07T11:10:12.436778Z"
+    },
+    {
+      "id": 3,
+      "type": "market",
+      "subtype": "boxes",
+      "title": "Holiday Ops 2027: Large Boxes",
+      "summary": "Large Boxes with Gold, Festive Resources, Tier IX Ziqiang guarantee mechanics, and Tier X Premium drops (FV4602 Victorious, AMX 29 Bélier).",
+      "rewards": [
+        {
+          "label": "FV4602 Victorious"
+        },
+        {
+          "label": "AMX 29 Bélier"
+        },
+        {
+          "label": "Ziqiang"
+        }
+      ],
+      "startsAt": "2026-12-05T06:00:00Z",
+      "endsAt": "2027-01-11T06:00:00Z",
+      "realms": [
+        "eu"
+      ],
+      "sourceUrl": "https://worldoftanks.eu/en/news/general-news/holiday-ops-2027-large-boxes/",
+      "sourceName": "World of Tanks EU",
+      "status": "confirmed",
+      "confidence": "official",
+      "externalKey": "wot-eu:holiday-ops-2027-large-boxes",
+      "createdAt": "2026-12-07T11:10:12.4400713Z",
+      "updatedAt": "2026-12-07T11:10:12.4400713Z"
+    },
+    {
+      "id": 4,
+      "type": "market",
+      "subtype": "special_offers",
+      "title": "A Flurry of Offers: Four Festive Premiums (Week 2)",
+      "summary": "Week 2 December Premium Shop offers featuring four festive Premium vehicles and bundles.",
+      "rewards": [
+        {
+          "label": "4 Festive Premium Tanks"
+        }
+      ],
+      "startsAt": "2026-12-07T06:00:00Z",
+      "endsAt": "2026-12-14T06:00:00Z",
+      "realms": [
+        "eu"
+      ],
+      "sourceUrl": "https://worldoftanks.eu/en/news/specials/december-offers-2026-week-2/",
+      "sourceName": "World of Tanks EU",
+      "status": "confirmed",
+      "confidence": "official",
+      "externalKey": "wot-eu:december-offers-2026-week-2",
+      "createdAt": "2026-12-07T11:10:12.4422998Z",
+      "updatedAt": "2026-12-07T11:10:12.4422998Z"
+    },
+    {
+      "id": 5,
+      "type": "event",
+      "subtype": "winter_raid",
+      "title": "Winter Raid Mode",
+      "summary": "Fast-paced 3-team cartoon snow battles across two maps for Gift Boxes and 3D attachments.",
+      "rewards": [
+        {
+          "label": "Gift Boxes"
+        },
+        {
+          "label": "3D Attachments"
+        }
+      ],
+      "startsAt": "2026-12-10T06:00:00Z",
+      "endsAt": "2026-12-21T06:00:00Z",
+      "realms": [
+        "eu"
+      ],
+      "sourceUrl": "https://worldoftanks.eu/en/news/general-news/holiday-ops-2027-event-guide/",
+      "sourceName": "World of Tanks EU",
+      "status": "confirmed",
+      "confidence": "official",
+      "externalKey": "wot-eu:winter-raid-2026",
+      "createdAt": "2026-12-07T11:10:12.4464479Z",
+      "updatedAt": "2026-12-07T11:10:12.4464479Z"
+    },
+    {
+      "id": 6,
+      "type": "drop",
+      "subtype": "livestream",
+      "title": "Tankmas Historical Livestream (Bovington)",
+      "summary": "Live broadcast from The Tank Museum in Bovington with historical segments, giveaways, and special Twitch Drops.",
+      "rewards": [
+        {
+          "label": "Special Stream Drops"
+        },
+        {
+          "label": "Giveaways"
+        }
+      ],
+      "startsAt": "2026-12-11T16:00:00Z",
+      "endsAt": "2026-12-11T21:00:00Z",
+      "realms": [
+        "eu"
+      ],
+      "sourceUrl": "https://worldoftanks.eu/en/news/general-news/wot-monthly-december-2026/",
+      "sourceName": "World of Tanks EU",
+      "status": "confirmed",
+      "confidence": "official",
+      "externalKey": "wot-eu:tankmas-bovington-2026",
+      "createdAt": "2026-12-07T11:10:12.4489003Z",
+      "updatedAt": "2026-12-07T11:10:12.4489003Z"
+    },
+    {
+      "id": 7,
+      "type": "drop",
+      "subtype": "twitch_drops",
+      "title": "Festive Token Store #1",
+      "summary": "Official World of Tanks EU Twitch Drops campaign from Festive Token Store: Unwrap Rewards With Twitch Drops.",
+      "rewards": [
+        {
+          "label": "Twitch Drops"
+        }
+      ],
+      "startsAt": "2026-11-30T16:00:00Z",
+      "endsAt": "2026-12-02T16:00:00Z",
+      "realms": [
+        "eu"
+      ],
+      "sourceUrl": "https://worldoftanks.eu/en/news/live-streams/festive-token-store-winter-2026/",
+      "sourceName": "World of Tanks EU",
+      "status": "confirmed",
+      "confidence": "official",
+      "externalKey": "wot-eu:festive token store #1:1796054400",
+      "createdAt": "2026-12-07T11:10:13.3337316Z",
+      "updatedAt": "2026-12-07T11:10:13.3337316Z"
+    },
+    {
+      "id": 8,
+      "type": "drop",
+      "subtype": "twitch_drops",
+      "title": "Festive Token Store #2",
+      "summary": "Official World of Tanks EU Twitch Drops campaign from Festive Token Store: Unwrap Rewards With Twitch Drops.",
+      "rewards": [
+        {
+          "label": "Twitch Drops"
+        }
+      ],
+      "startsAt": "2026-12-02T16:00:00Z",
+      "endsAt": "2026-12-04T16:00:00Z",
+      "realms": [
+        "eu"
+      ],
+      "sourceUrl": "https://worldoftanks.eu/en/news/live-streams/festive-token-store-winter-2026/",
+      "sourceName": "World of Tanks EU",
+      "status": "confirmed",
+      "confidence": "official",
+      "externalKey": "wot-eu:festive token store #2:1796227200",
+      "createdAt": "2026-12-07T11:10:13.3352502Z",
+      "updatedAt": "2026-12-07T11:10:13.3352502Z"
+    },
+    {
+      "id": 9,
+      "type": "drop",
+      "subtype": "twitch_drops",
+      "title": "Festive Token Store #3",
+      "summary": "Official World of Tanks EU Twitch Drops campaign from Festive Token Store: Unwrap Rewards With Twitch Drops.",
+      "rewards": [
+        {
+          "label": "Twitch Drops"
+        }
+      ],
+      "startsAt": "2026-12-04T16:00:00Z",
+      "endsAt": "2026-12-07T16:00:00Z",
+      "realms": [
+        "eu"
+      ],
+      "sourceUrl": "https://worldoftanks.eu/en/news/live-streams/festive-token-store-winter-2026/",
+      "sourceName": "World of Tanks EU",
+      "status": "confirmed",
+      "confidence": "official",
+      "externalKey": "wot-eu:festive token store #3:1796400000",
+      "createdAt": "2026-12-07T11:10:13.3372682Z",
+      "updatedAt": "2026-12-07T11:10:13.3372682Z"
+    },
+    {
+      "id": 10,
+      "type": "drop",
+      "subtype": "twitch_drops",
+      "title": "Festive Token Store #4",
+      "summary": "Official World of Tanks EU Twitch Drops campaign from Festive Token Store: Unwrap Rewards With Twitch Drops.",
+      "rewards": [
+        {
+          "label": "Twitch Drops"
+        }
+      ],
+      "startsAt": "2026-12-07T16:00:00Z",
+      "endsAt": "2026-12-09T16:00:00Z",
+      "realms": [
+        "eu"
+      ],
+      "sourceUrl": "https://worldoftanks.eu/en/news/live-streams/festive-token-store-winter-2026/",
+      "sourceName": "World of Tanks EU",
+      "status": "confirmed",
+      "confidence": "official",
+      "externalKey": "wot-eu:festive token store #4:1796659200",
+      "createdAt": "2026-12-07T11:10:13.3397804Z",
+      "updatedAt": "2026-12-07T11:10:13.3397804Z"
+    },
+    {
+      "id": 11,
+      "type": "drop",
+      "subtype": "twitch_drops",
+      "title": "Festive Token Store #5",
+      "summary": "Official World of Tanks EU Twitch Drops campaign from Festive Token Store: Unwrap Rewards With Twitch Drops.",
+      "rewards": [
+        {
+          "label": "Twitch Drops"
+        }
+      ],
+      "startsAt": "2026-12-09T16:00:00Z",
+      "endsAt": "2026-12-11T16:00:00Z",
+      "realms": [
+        "eu"
+      ],
+      "sourceUrl": "https://worldoftanks.eu/en/news/live-streams/festive-token-store-winter-2026/",
+      "sourceName": "World of Tanks EU",
+      "status": "confirmed",
+      "confidence": "official",
+      "externalKey": "wot-eu:festive token store #5:1796832000",
+      "createdAt": "2026-12-07T11:10:13.3444729Z",
+      "updatedAt": "2026-12-07T11:10:13.3444729Z"
+    },
+    {
+      "id": 12,
+      "type": "drop",
+      "subtype": "twitch_drops",
+      "title": "Festive Token Store #6",
+      "summary": "Official World of Tanks EU Twitch Drops campaign from Festive Token Store: Unwrap Rewards With Twitch Drops.",
+      "rewards": [
+        {
+          "label": "Twitch Drops"
+        }
+      ],
+      "startsAt": "2026-12-11T16:00:00Z",
+      "endsAt": "2026-12-14T16:00:00Z",
+      "realms": [
+        "eu"
+      ],
+      "sourceUrl": "https://worldoftanks.eu/en/news/live-streams/festive-token-store-winter-2026/",
+      "sourceName": "World of Tanks EU",
+      "status": "confirmed",
+      "confidence": "official",
+      "externalKey": "wot-eu:festive token store #6:1797004800",
+      "createdAt": "2026-12-07T11:10:13.3464897Z",
+      "updatedAt": "2026-12-07T11:10:13.3464897Z"
+    },
+    {
+      "id": 13,
+      "type": "drop",
+      "subtype": "twitch_drops",
+      "title": "Festive Token Store #7",
+      "summary": "Official World of Tanks EU Twitch Drops campaign from Festive Token Store: Unwrap Rewards With Twitch Drops.",
+      "rewards": [
+        {
+          "label": "Twitch Drops"
+        }
+      ],
+      "startsAt": "2026-12-14T16:00:00Z",
+      "endsAt": "2026-12-16T16:00:00Z",
+      "realms": [
+        "eu"
+      ],
+      "sourceUrl": "https://worldoftanks.eu/en/news/live-streams/festive-token-store-winter-2026/",
+      "sourceName": "World of Tanks EU",
+      "status": "confirmed",
+      "confidence": "official",
+      "externalKey": "wot-eu:festive token store #7:1797264000",
+      "createdAt": "2026-12-07T11:10:13.3510477Z",
+      "updatedAt": "2026-12-07T11:10:13.3510477Z"
+    },
+    {
+      "id": 14,
+      "type": "drop",
+      "subtype": "twitch_drops",
+      "title": "Festive Token Store #8",
+      "summary": "Official World of Tanks EU Twitch Drops campaign from Festive Token Store: Unwrap Rewards With Twitch Drops.",
+      "rewards": [
+        {
+          "label": "Twitch Drops"
+        }
+      ],
+      "startsAt": "2026-12-16T16:00:00Z",
+      "endsAt": "2026-12-18T16:00:00Z",
+      "realms": [
+        "eu"
+      ],
+      "sourceUrl": "https://worldoftanks.eu/en/news/live-streams/festive-token-store-winter-2026/",
+      "sourceName": "World of Tanks EU",
+      "status": "confirmed",
+      "confidence": "official",
+      "externalKey": "wot-eu:festive token store #8:1797436800",
+      "createdAt": "2026-12-07T11:10:13.3530684Z",
+      "updatedAt": "2026-12-07T11:10:13.3530684Z"
+    },
+    {
+      "id": 15,
+      "type": "drop",
+      "subtype": "twitch_drops",
+      "title": "Festive Token Store #9",
+      "summary": "Official World of Tanks EU Twitch Drops campaign from Festive Token Store: Unwrap Rewards With Twitch Drops.",
+      "rewards": [
+        {
+          "label": "Twitch Drops"
+        }
+      ],
+      "startsAt": "2026-12-18T16:00:00Z",
+      "endsAt": "2026-12-21T16:00:00Z",
+      "realms": [
+        "eu"
+      ],
+      "sourceUrl": "https://worldoftanks.eu/en/news/live-streams/festive-token-store-winter-2026/",
+      "sourceName": "World of Tanks EU",
+      "status": "confirmed",
+      "confidence": "official",
+      "externalKey": "wot-eu:festive token store #9:1797609600",
+      "createdAt": "2026-12-07T11:10:13.3566187Z",
+      "updatedAt": "2026-12-07T11:10:13.3566187Z"
+    },
+    {
+      "id": 16,
+      "type": "drop",
+      "subtype": "twitch_drops",
+      "title": "Festive Token Store #10",
+      "summary": "Official World of Tanks EU Twitch Drops campaign from Festive Token Store: Unwrap Rewards With Twitch Drops.",
+      "rewards": [
+        {
+          "label": "Twitch Drops"
+        }
+      ],
+      "startsAt": "2026-12-21T16:00:00Z",
+      "endsAt": "2026-12-23T16:00:00Z",
+      "realms": [
+        "eu"
+      ],
+      "sourceUrl": "https://worldoftanks.eu/en/news/live-streams/festive-token-store-winter-2026/",
+      "sourceName": "World of Tanks EU",
+      "status": "confirmed",
+      "confidence": "official",
+      "externalKey": "wot-eu:festive token store #10:1797868800",
+      "createdAt": "2026-12-07T11:10:13.358644Z",
+      "updatedAt": "2026-12-07T11:10:13.358644Z"
+    },
+    {
+      "id": 17,
+      "type": "drop",
+      "subtype": "twitch_drops",
+      "title": "Festive Token Store #11",
+      "summary": "Official World of Tanks EU Twitch Drops campaign from Festive Token Store: Unwrap Rewards With Twitch Drops.",
+      "rewards": [
+        {
+          "label": "Twitch Drops"
+        }
+      ],
+      "startsAt": "2026-12-23T16:00:00Z",
+      "endsAt": "2026-12-28T16:00:00Z",
+      "realms": [
+        "eu"
+      ],
+      "sourceUrl": "https://worldoftanks.eu/en/news/live-streams/festive-token-store-winter-2026/",
+      "sourceName": "World of Tanks EU",
+      "status": "confirmed",
+      "confidence": "official",
+      "externalKey": "wot-eu:festive token store #11:1798041600",
+      "createdAt": "2026-12-07T11:10:13.3631603Z",
+      "updatedAt": "2026-12-07T11:10:13.3631603Z"
+    },
+    {
+      "id": 18,
+      "type": "drop",
+      "subtype": "twitch_drops",
+      "title": "Festive Token Store #12",
+      "summary": "Official World of Tanks EU Twitch Drops campaign from Festive Token Store: Unwrap Rewards With Twitch Drops.",
+      "rewards": [
+        {
+          "label": "Twitch Drops"
+        }
+      ],
+      "startsAt": "2026-12-28T16:00:00Z",
+      "endsAt": "2026-12-30T16:00:00Z",
+      "realms": [
+        "eu"
+      ],
+      "sourceUrl": "https://worldoftanks.eu/en/news/live-streams/festive-token-store-winter-2026/",
+      "sourceName": "World of Tanks EU",
+      "status": "confirmed",
+      "confidence": "official",
+      "externalKey": "wot-eu:festive token store #12:1798473600",
+      "createdAt": "2026-12-07T11:10:13.3662679Z",
+      "updatedAt": "2026-12-07T11:10:13.3662679Z"
+    },
+    {
+      "id": 19,
+      "type": "drop",
+      "subtype": "twitch_drops",
+      "title": "Festive Token Store #13",
+      "summary": "Official World of Tanks EU Twitch Drops campaign from Festive Token Store: Unwrap Rewards With Twitch Drops.",
+      "rewards": [
+        {
+          "label": "Twitch Drops"
+        }
+      ],
+      "startsAt": "2026-12-30T16:00:00Z",
+      "endsAt": "2027-01-04T16:00:00Z",
+      "realms": [
+        "eu"
+      ],
+      "sourceUrl": "https://worldoftanks.eu/en/news/live-streams/festive-token-store-winter-2026/",
+      "sourceName": "World of Tanks EU",
+      "status": "confirmed",
+      "confidence": "official",
+      "externalKey": "wot-eu:festive token store #13:1798646400",
+      "createdAt": "2026-12-07T11:10:13.3717015Z",
+      "updatedAt": "2026-12-07T11:10:13.3717015Z"
+    },
+    {
+      "id": 20,
+      "type": "drop",
+      "subtype": "twitch_drops",
+      "title": "Festive Token Store #14",
+      "summary": "Official World of Tanks EU Twitch Drops campaign from Festive Token Store: Unwrap Rewards With Twitch Drops.",
+      "rewards": [
+        {
+          "label": "Twitch Drops"
+        }
+      ],
+      "startsAt": "2027-01-04T16:00:00Z",
+      "endsAt": "2027-01-06T16:00:00Z",
+      "realms": [
+        "eu"
+      ],
+      "sourceUrl": "https://worldoftanks.eu/en/news/live-streams/festive-token-store-winter-2026/",
+      "sourceName": "World of Tanks EU",
+      "status": "confirmed",
+      "confidence": "official",
+      "externalKey": "wot-eu:festive token store #14:1799078400",
+      "createdAt": "2026-12-07T11:10:13.3732074Z",
+      "updatedAt": "2026-12-07T11:10:13.3732074Z"
+    },
+    {
+      "id": 21,
+      "type": "drop",
+      "subtype": "twitch_drops",
+      "title": "Festive Token Store #15",
+      "summary": "Official World of Tanks EU Twitch Drops campaign from Festive Token Store: Unwrap Rewards With Twitch Drops.",
+      "rewards": [
+        {
+          "label": "Twitch Drops"
+        }
+      ],
+      "startsAt": "2027-01-06T16:00:00Z",
+      "endsAt": "2027-01-08T16:00:00Z",
+      "realms": [
+        "eu"
+      ],
+      "sourceUrl": "https://worldoftanks.eu/en/news/live-streams/festive-token-store-winter-2026/",
+      "sourceName": "World of Tanks EU",
+      "status": "confirmed",
+      "confidence": "official",
+      "externalKey": "wot-eu:festive token store #15:1799251200",
+      "createdAt": "2026-12-07T11:10:13.376836Z",
+      "updatedAt": "2026-12-07T11:10:13.376836Z"
+    },
+    {
+      "id": 22,
+      "type": "drop",
+      "subtype": "twitch_drops",
+      "title": "Festive Token Store #16",
+      "summary": "Official World of Tanks EU Twitch Drops campaign from Festive Token Store: Unwrap Rewards With Twitch Drops.",
+      "rewards": [
+        {
+          "label": "Twitch Drops"
+        }
+      ],
+      "startsAt": "2027-01-08T16:00:00Z",
+      "endsAt": "2027-01-11T16:00:00Z",
+      "realms": [
+        "eu"
+      ],
+      "sourceUrl": "https://worldoftanks.eu/en/news/live-streams/festive-token-store-winter-2026/",
+      "sourceName": "World of Tanks EU",
+      "status": "confirmed",
+      "confidence": "official",
+      "externalKey": "wot-eu:festive token store #16:1799424000",
+      "createdAt": "2026-12-07T11:10:13.3792903Z",
+      "updatedAt": "2026-12-07T11:10:13.3792903Z"
+    }
+  ]
+}
