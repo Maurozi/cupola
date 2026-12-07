@@ -164,6 +164,31 @@ func (a *API) PostAuthLogout(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, map[string]string{"status": "ok"})
 }
 
+// GetAuthOwnedTanks handles GET /api/auth/owned-tanks.
+func (a *API) GetAuthOwnedTanks(w http.ResponseWriter, r *http.Request) {
+	authHeader := strings.TrimSpace(r.Header.Get("Authorization"))
+	token := ""
+	if strings.HasPrefix(strings.ToLower(authHeader), "bearer ") {
+		token = strings.TrimSpace(authHeader[7:])
+	}
+	accountID, _ := strconv.ParseInt(strings.TrimSpace(r.Header.Get("X-WG-Account-Id")), 10, 64)
+	nickname := strings.TrimSpace(r.Header.Get("X-WG-Nickname"))
+	realm := strings.TrimSpace(r.Header.Get("X-WG-Realm"))
+
+	if accountID <= 0 && nickname != "" {
+		if accounts, err := a.wgClient.SearchAccounts(r.Context(), realm, nickname, "exact", 1); err == nil && len(accounts) > 0 {
+			accountID = accounts[0].AccountID
+		}
+	}
+
+	tankIDs, err := a.wgClient.FetchOwnedTankIDs(r.Context(), realm, accountID, token)
+	if err != nil {
+		writeError(w, http.StatusUnauthorized, err.Error())
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]any{"tankIds": tankIDs})
+}
+
 // RenderProxy handles GET /api/render-proxy?url=... for strict *.wgcdn.co images so <canvas> alpha-trim works without CORS taint.
 func (a *API) RenderProxy(w http.ResponseWriter, r *http.Request) {
 	rawURL := strings.TrimSpace(r.URL.Query().Get("url"))

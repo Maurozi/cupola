@@ -6,6 +6,40 @@ import { useToast } from './useToast'
 const AUTH_STORAGE_KEY = 'wot_garage_rater_auth_v1'
 
 const session = ref(null)
+const ownedTankIds = ref(new Set())
+let ownedLoadedForAccount = 0
+let ownedFetchInFlight = null
+
+function extractNumericTankId(tankId) {
+  const str = String(tankId || '')
+  const cleaned = str.startsWith('wg_') ? str.slice(3) : str
+  const num = Number(cleaned)
+  return Number.isInteger(num) && num > 0 ? num : null
+}
+
+async function fetchOwnedTanksForSession(s) {
+  if (!s?.accountId && !s?.nickname) return
+  const sessionKey = s.accountId || s.nickname
+  if (ownedLoadedForAccount === sessionKey && ownedTankIds.value.size > 0) return
+  if (ownedFetchInFlight) return ownedFetchInFlight
+
+  ownedFetchInFlight = (async () => {
+    try {
+      const api = useApi()
+      const res = await api.getOwnedTankIds(s)
+      if (Array.isArray(res?.tankIds)) {
+        ownedTankIds.value = new Set(res.tankIds.map(Number))
+        ownedLoadedForAccount = sessionKey
+      }
+    } catch {
+      // Allow retry on next mount/check
+    } finally {
+      ownedFetchInFlight = null
+    }
+  })()
+
+  return ownedFetchInFlight
+}
 
 function persistSession(val) {
   try {
@@ -30,6 +64,7 @@ export function loadSavedAuthSession() {
       return
     }
     session.value = parsed
+    fetchOwnedTanksForSession(parsed)
   } catch {
     // Ignore malformed auth cache
   }
@@ -62,12 +97,29 @@ export function useAuth() {
     }
     session.value = next
     persistSession(next)
+    fetchOwnedTanksForSession(next)
     return next
+  }
+
+  function ensureOwnedTanksLoaded() {
+    if (!isAuthenticated.value || !session.value) return
+    const sessionKey = session.value.accountId || session.value.nickname
+    if (ownedLoadedForAccount !== sessionKey || ownedTankIds.value.size === 0) {
+      fetchOwnedTanksForSession(session.value)
+    }
+  }
+
+  function ownsTank(tankId) {
+    if (!isAuthenticated.value) return false
+    const num = extractNumericTankId(tankId)
+    return num !== null && ownedTankIds.value.has(num)
   }
 
   async function logout() {
     const current = session.value
     session.value = null
+    ownedTankIds.value = new Set()
+    ownedLoadedForAccount = 0
     persistSession(null)
     if (current?.accessToken) {
       await api.logoutAuth(current.realm, current.accessToken)
@@ -78,6 +130,9 @@ export function useAuth() {
   return {
     session,
     isAuthenticated,
+    ownedTankIds,
+    ownsTank,
+    ensureOwnedTanksLoaded,
     loginWithWargaming,
     saveAuthFromCallback,
     logout

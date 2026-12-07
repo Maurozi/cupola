@@ -2,41 +2,27 @@ package calendar
 
 import (
 	"context"
-	"crypto/subtle"
 	"errors"
 	"fmt"
 	"strings"
 	"time"
 
 	"cupola/backend/internal/cache"
-	"cupola/backend/internal/wg"
 )
 
-var (
-	ErrValidation   = errors.New("invalid calendar entry")
-	ErrUnauthorized = errors.New("unauthorized")
-	ErrForbidden    = errors.New("forbidden")
-)
+var ErrValidation = errors.New("invalid calendar entry")
 
-// Service provides validated, cached calendar operations and admin authorization.
+// Service provides validated, cached, automated calendar operations.
 type Service struct {
-	store           Store
-	wgClient        *wg.Client
-	adminAccountIDs map[int64]bool
-	adminAPIKey     string
-	listCache       *cache.Cache[string, []Entry]
-	authCache       *cache.Cache[string, bool]
+	store     Store
+	listCache *cache.Cache[string, []Entry]
 }
 
 // NewService constructs a calendar Service.
-func NewService(store Store, wgClient *wg.Client, adminAccountIDs map[int64]bool, adminAPIKey string) *Service {
+func NewService(store Store) *Service {
 	return &Service{
-		store:           store,
-		wgClient:        wgClient,
-		adminAccountIDs: adminAccountIDs,
-		adminAPIKey:     strings.TrimSpace(adminAPIKey),
-		listCache:       cache.New[string, []Entry](),
-		authCache:       cache.New[string, bool](),
+		store:     store,
+		listCache: cache.New[string, []Entry](),
 	}
 }
 
@@ -136,45 +122,6 @@ func (s *Service) SyncEUPortal(ctx context.Context, ing *Ingestor) (int, error) 
 		s.invalidateListCache()
 	}
 	return changed, nil
-}
-
-// AuthorizeAdmin verifies either a static ADMIN_API_KEY or a valid WG token belonging to an allow-listed account ID.
-func (s *Service) AuthorizeAdmin(ctx context.Context, realm string, accountID int64, accessToken, apiKey string) error {
-	if s.adminAPIKey != "" && apiKey != "" {
-		if subtle.ConstantTimeCompare([]byte(apiKey), []byte(s.adminAPIKey)) == 1 {
-			return nil
-		}
-		return ErrUnauthorized
-	}
-
-	if len(s.adminAccountIDs) == 0 {
-		return ErrForbidden
-	}
-	if accountID <= 0 || strings.TrimSpace(accessToken) == "" {
-		return ErrUnauthorized
-	}
-	if !s.adminAccountIDs[accountID] {
-		return ErrForbidden
-	}
-
-	normRealm := wg.NormalizeRealm(realm)
-	cacheKey := fmt.Sprintf("%s:%d:%s", normRealm, accountID, accessToken)
-	if valid, ok := s.authCache.Get(cacheKey); ok {
-		if !valid {
-			return ErrUnauthorized
-		}
-		return nil
-	}
-
-	valid, err := s.wgClient.VerifyAccessToken(ctx, normRealm, accountID, accessToken)
-	if err != nil {
-		return fmt.Errorf("verify wargaming token: %w", err)
-	}
-	s.authCache.Set(cacheKey, valid, 5*time.Minute)
-	if !valid {
-		return ErrUnauthorized
-	}
-	return nil
 }
 
 func (s *Service) invalidateListCache() {

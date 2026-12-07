@@ -1,10 +1,20 @@
 <template>
-  <section class="tank-detail-hero">
-    <div class="tank-detail-hero-content p-5 sm:p-6 lg:p-0 lg:pt-1">
-      <div class="flex flex-wrap items-center gap-2">
+  <section class="tank-detail-hero relative overflow-hidden bg-garage-panel rounded-xl p-5 sm:p-6">
+    <div v-if="bgFlagUrl" class="absolute inset-0 pointer-events-none select-none overflow-hidden" aria-hidden="true">
+      <img
+        :src="bgFlagUrl"
+        alt=""
+        class="w-full h-full object-cover opacity-[0.14] blur-md scale-105"
+      />
+      <div class="absolute inset-0 bg-gradient-to-r from-[#111113]/90 via-[#111113]/65 to-[#111113]/85"></div>
+    </div>
+
+    <div class="tank-detail-hero-content relative z-10">
+      <div>
+        <div class="flex flex-wrap items-center gap-2">
         <ClassIcon :type="tank.type" size-class="w-4 h-4" />
-        <span class="text-xs font-semibold text-zinc-300">Tier {{ romanTier }}</span>
-        <span class="text-[11px] px-2 py-0.5 rounded-md bg-white/10 text-zinc-300">
+        <span class="text-xs font-semibold text-zinc-200">Tier {{ romanTier }}</span>
+        <span class="text-[11px] px-2 py-0.5 rounded-md bg-white/10 text-zinc-200">
           {{ getCategoryLabel(tank.category) }}
         </span>
         <span class="text-[11px] px-2 py-0.5 rounded-md bg-white/10 text-zinc-400">
@@ -19,12 +29,12 @@
             :src="flagUrl"
             :alt="nationMeta.label"
             :title="nationMeta.label"
-            class="w-8 h-5 sm:w-9 sm:h-6 object-cover rounded-sm shrink-0 shadow-sm"
+            class="h-5 sm:h-6 w-auto object-contain rounded-sm shrink-0 shadow-sm"
             @error="flagFailed = true"
           />
           <span
             v-else
-            class="text-[11px] font-semibold px-2 py-0.5 rounded bg-white/10 text-zinc-300 shrink-0"
+            class="text-[11px] font-semibold px-2 py-0.5 rounded bg-white/10 text-zinc-200 shrink-0"
           >
             {{ nationMeta.short }}
           </span>
@@ -38,10 +48,18 @@
 
         <p class="text-sm text-zinc-400 mt-2 leading-relaxed max-w-lg">
           {{ descriptionText }}
+          <button
+            v-if="isTruncatable"
+            type="button"
+            class="inline ml-1 text-zinc-200 hover:text-white font-medium hover:underline underline-offset-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40 rounded"
+            @click="isDescriptionExpanded = !isDescriptionExpanded"
+          >
+            {{ isDescriptionExpanded ? 'Show less' : 'More' }}
+          </button>
         </p>
       </div>
 
-      <div v-if="priceGold || priceCredit" class="mt-3 flex flex-wrap gap-2 text-xs text-zinc-300">
+      <div v-if="priceGold || priceCredit" class="mt-3 flex flex-wrap gap-2 text-xs text-zinc-200">
         <span v-if="priceGold" class="px-2.5 py-1 rounded-md bg-[#0b0b0c]">
           🪙 {{ Number(priceGold).toLocaleString() }} gold
         </span>
@@ -51,12 +69,14 @@
           </svg>
           <span>{{ Number(priceCredit).toLocaleString() }} credits</span>
         </span>
+        </div>
       </div>
 
-      <TierGradePicker class="mt-5" :tank-id="tank.id" />
+      <TierGradePicker class="pt-6" :tank-id="tank.id" />
     </div>
 
     <TankHeroRender
+      class="relative z-10"
       :tank="tank"
       :encyclopedia="encyclopedia"
       :realm="realm"
@@ -66,7 +86,7 @@
 </template>
 
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import ClassIcon from '@/components/layout/ClassIcon.vue'
 import TierGradePicker from './TierGradePicker.vue'
 import TankHeroRender from './TankHeroRender.vue'
@@ -79,21 +99,38 @@ const props = defineProps({
   realm: { type: String, default: 'eu' }
 })
 
-const { getNationFlagUrl } = useMetaIcons()
+const { getNationFlagUrl, getNationBgFlagUrl } = useMetaIcons()
 const flagFailed = ref(false)
+const isDescriptionExpanded = ref(false)
+
+watch(
+  () => props.tank?.id,
+  () => {
+    isDescriptionExpanded.value = false
+  }
+)
 
 const romanTier = computed(() => TIER_ROMAN[props.tank.tier] || props.tank.tier)
 const nationMeta = computed(
   () => NATIONS[props.tank.nation] || { label: props.tank.nation, short: (props.tank.nation || '').toUpperCase() }
 )
 const flagUrl = computed(() => getNationFlagUrl(props.tank.nation))
+const bgFlagUrl = computed(() => getNationBgFlagUrl(props.tank.nation))
 const fullName = computed(() => props.encyclopedia?.name || props.tank.name)
 const priceGold = computed(() => props.encyclopedia?.price_gold || 0)
 const priceCredit = computed(() => props.encyclopedia?.price_credit || 0)
 
-const descriptionText = computed(() => {
+const rawDescription = computed(() => {
   const raw = (props.encyclopedia?.description || '').replace(/<[^>]+>/g, '').trim()
-  if (!raw) return nationMeta.value.label
-  return raw.length > 220 ? `${raw.slice(0, 220)}…` : raw
+  return raw || nationMeta.value.label
+})
+
+const isTruncatable = computed(() => rawDescription.value.length > 220)
+
+const descriptionText = computed(() => {
+  if (!isTruncatable.value || isDescriptionExpanded.value) {
+    return rawDescription.value
+  }
+  return `${rawDescription.value.slice(0, 220)}…`
 })
 </script>

@@ -1,7 +1,10 @@
 <template>
   <div
     v-if="open"
-    class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Subscribe to calendar"
+    class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65"
     @click.self="$emit('close')"
   >
     <div class="w-full max-w-lg rounded-2xl bg-[#111113] p-6 space-y-4">
@@ -22,17 +25,17 @@
       </div>
 
       <div class="space-y-1.5">
-        <label class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">iCalendar (.ics) Feed URL</label>
+        <label class="text-xs font-semibold text-zinc-400">iCalendar (.ics) feed URL</label>
         <div class="flex items-center gap-2">
           <input
             type="text"
             readonly
             :value="feedUrl"
-            class="flex-1 px-3 py-2 rounded-lg text-xs bg-[#18181c] text-zinc-200 focus:outline-none"
+            class="flex-1 h-7 px-2.5 rounded-lg text-[11px] bg-[#18181c] text-zinc-200 focus:outline-none"
           />
           <button
             type="button"
-            class="px-3 py-2 rounded-lg text-xs font-semibold bg-white hover:bg-zinc-200 text-[#0b0b0c] transition shrink-0"
+            class="h-7 px-2.5 rounded-lg text-[11px] font-semibold bg-white hover:bg-zinc-200 text-[#0b0b0c] transition shrink-0 inline-flex items-center"
             @click="copyUrl"
           >
             {{ copied ? 'Copied' : 'Copy' }}
@@ -50,18 +53,29 @@
 </template>
 
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { useApi } from '@/composables/useApi'
+import { useToast } from '@/composables/useToast'
 
 const props = defineProps({
   open: { type: Boolean, default: false },
   selectedType: { type: String, default: 'all' }
 })
 
-defineEmits(['close'])
+const emit = defineEmits(['close'])
 
 const api = useApi()
+const { showToast } = useToast()
 const copied = ref(false)
+
+function onKeydown(e) {
+  if (e.key === 'Escape' && props.open) {
+    emit('close')
+  }
+}
+
+onMounted(() => window.addEventListener('keydown', onKeydown))
+onUnmounted(() => window.removeEventListener('keydown', onKeydown))
 
 const feedUrl = computed(() =>
   api.buildCalendarFeedUrl({ type: props.selectedType, realm: 'eu' })
@@ -75,7 +89,7 @@ async function copyUrl() {
       copied.value = false
     }, 2000)
   } catch {
-    // Ignore clipboard error
+    showToast('Unable to copy automatically — copy the URL manually')
   }
 }
 </script>

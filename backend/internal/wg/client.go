@@ -297,3 +297,21 @@ func (c *Client) VerifyAccessToken(ctx context.Context, realm string, accountID 
 	}
 	return true, nil
 }
+
+// FetchOwnedTankIDs returns the tank_ids where the player has at least 1 battle via /wot/account/tanks/.
+func (c *Client) FetchOwnedTankIDs(ctx context.Context, realm string, accountID int64, _ string) ([]int, error) {
+	if accountID <= 0 {
+		return nil, fmt.Errorf("account_id is required")
+	}
+	items, err := c.FetchAccountTanks(ctx, realm, accountID)
+	if err != nil {
+		return nil, err
+	}
+	tankIDs := make([]int, 0, len(items))
+	for _, item := range items {
+		if item.Statistics.Battles >= 1 && item.TankID > 0 {
+			tankIDs = append(tankIDs, item.TankID)
+		}
+	}
+	return tankIDs, nil
+}

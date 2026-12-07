@@ -1,6 +1,6 @@
 <template>
   <div class="flex flex-col items-center justify-center gap-3" :class="paddingClass">
-    <div class="w-7 h-7 rounded-full border-2 border-zinc-700 border-t-white animate-spin"></div>
+    <span class="loader" aria-hidden="true"></span>
     <span class="text-xs text-zinc-400">{{ text }}</span>
   </div>
 </template>

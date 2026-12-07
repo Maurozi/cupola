@@ -1,6 +1,6 @@
 <template>
   <main class="relative z-10 flex-1 w-full px-4 sm:px-6 lg:px-8 py-12 flex items-center justify-center">
-    <div v-if="errorMsg" class="bg-garage-panel/90 backdrop-blur-md rounded-xl p-8 max-w-md w-full text-center space-y-4">
+    <div v-if="errorMsg" class="bg-garage-panel rounded-xl p-8 max-w-md w-full text-center space-y-4">
       <h2 class="font-large-header text-xl font-semibold text-white">Wargaming login failed</h2>
       <p class="text-xs text-red-400">{{ errorMsg }}</p>
       <router-link
@@ -27,7 +27,7 @@ import { useToast } from '@/composables/useToast'
 const route = useRoute()
 const router = useRouter()
 const { saveAuthFromCallback } = useAuth()
-const { syncPersonalGarage } = useGarage()
+const { syncPersonalStats } = useGarage()
 const { showToast } = useToast()
 
 const errorMsg = ref('')
@@ -53,7 +53,7 @@ onMounted(async () => {
     expires_at: String(q.expires_at || '')
   })
 
-  await syncPersonalGarage(saved.nickname, saved.realm, true)
+  await syncPersonalStats(saved.nickname, true)
   showToast(`Logged in as ${saved.nickname}`)
   router.replace('/garage')
 })

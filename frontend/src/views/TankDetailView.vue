@@ -3,7 +3,7 @@
     <div class="flex items-center justify-between gap-3 flex-wrap">
       <button
         type="button"
-        class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[#141417] hover:bg-[#1c1c21] text-zinc-200 transition inline-flex items-center gap-1.5"
+        class="h-7 px-2.5 rounded-lg text-[11px] font-medium bg-[#141417] hover:bg-[#1c1c21] text-zinc-200 transition inline-flex items-center gap-1.5"
         @click="goBack"
       >
         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -11,7 +11,7 @@
         </svg>
         <span>Back to garage</span>
       </button>
-      <span v-if="activeTank" class="text-[11px] text-zinc-500 font-mono">
+      <span v-if="activeTank" class="text-[11px] text-zinc-400 font-mono">
         #{{ activeTank.tankId || activeTank.id }}
       </span>
     </div>
@@ -29,16 +29,16 @@
 
       <section
         v-else-if="isLoading"
-        class="bg-garage-panel/90 backdrop-blur-md rounded-xl p-8 flex flex-col items-center gap-3"
+        class="bg-garage-panel rounded-xl p-8 flex flex-col items-center gap-3"
       >
-        <div class="w-6 h-6 rounded-full border-2 border-zinc-700 border-t-white animate-spin"></div>
+        <span class="loader" aria-hidden="true"></span>
         <span class="text-xs text-zinc-400">Loading Tankopedia specifications...</span>
       </section>
     </template>
 
     <div v-else class="bg-garage-panel rounded-xl p-10 text-center space-y-2">
       <h3 class="font-medium-header text-lg font-semibold text-white">Vehicle not found</h3>
-      <p class="text-xs text-garage-muted">Unable to locate this vehicle in Tankopedia.</p>
+      <p class="text-xs text-zinc-400">Unable to locate this vehicle in Tankopedia.</p>
     </div>
   </main>
 </template>

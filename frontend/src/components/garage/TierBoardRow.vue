@@ -1,11 +1,11 @@
 <template>
-  <div class="bg-garage-panel/90 backdrop-blur-md rounded-xl overflow-hidden flex flex-col sm:flex-row">
+  <div class="bg-garage-panel rounded-xl overflow-hidden flex flex-col sm:flex-row">
     <div
       class="sm:w-28 shrink-0 px-4 py-3 flex sm:flex-col items-center justify-center gap-1"
       :class="meta.rowBadgeClass"
     >
       <span class="text-lg font-bold leading-none">{{ gradeKey || '—' }}</span>
-      <span class="text-[11px] font-semibold opacity-85">{{ meta.word }}</span>
+      <span v-if="gradeKey" class="text-[11px] font-semibold opacity-85">{{ meta.word }}</span>
     </div>
 
     <div
@@ -16,12 +16,13 @@
       @drop.prevent="onDrop"
     >
       <template v-if="tanks.length > 0">
-        <div
+        <button
           v-for="t in tanks"
           :key="t.id"
+          type="button"
           draggable="true"
           :title="`${t.name} (Tier ${TIER_ROMAN[t.tier] || t.tier}) — click for details`"
-          class="group relative cursor-grab active:cursor-grabbing bg-[#141417] hover:bg-[#1c1c21] rounded-lg p-1.5 flex items-center justify-center transition"
+          class="relative cursor-grab active:cursor-grabbing rounded-lg p-1 flex flex-col sm:flex-row items-center justify-center gap-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
           @dragstart="$emit('drag-start', t.id)"
           @click="$emit('open', t)"
         >
@@ -29,20 +30,15 @@
             v-if="t.image && !failedImgs[t.id]"
             :src="t.image"
             :alt="t.name"
-            class="w-16 h-10 object-contain shrink-0 transition-transform duration-150 group-hover:scale-105"
+            class="w-16 h-10 object-contain shrink-0"
             @error="failedImgs[t.id] = true"
           />
-          <span v-else class="px-1.5 py-2 text-[11px] font-mono text-zinc-500">#{{ t.tankId || t.id }}</span>
-
-          <div
-            class="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-150 absolute -top-8 left-1/2 -translate-x-1/2 z-20 whitespace-nowrap bg-[#0b0b0c]/95 text-white text-[11px] font-medium px-2.5 py-1 rounded-md shadow-lg"
-          >
-            {{ t.name }} <span class="text-zinc-400">• {{ TIER_ROMAN[t.tier] || t.tier }}</span>
-          </div>
-        </div>
+          <span v-else class="px-1.5 py-2 text-[11px] font-mono text-zinc-400">#{{ t.tankId || t.id }}</span>
+          <span class="sm:hidden text-[10px] text-zinc-200 max-w-[72px] truncate">{{ t.name }}</span>
+        </button>
       </template>
 
-      <span v-else class="text-xs text-zinc-600 py-2">Drop vehicles here</span>
+      <span v-else class="text-xs text-zinc-600 py-2">Drop vehicles here or rate from a vehicle page</span>
     </div>
   </div>
 </template>

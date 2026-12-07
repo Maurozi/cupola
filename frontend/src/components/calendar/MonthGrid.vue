@@ -5,7 +5,7 @@
       <div
         v-for="day in weekdayLabels"
         :key="day"
-        class="py-2.5 px-2 text-center text-[11px] font-semibold uppercase tracking-wider text-zinc-400"
+        class="py-1.5 px-2 text-center text-[11px] font-semibold text-zinc-400"
       >
         {{ day }}
       </div>
@@ -16,7 +16,8 @@
       <div
         v-for="week in weeks"
         :key="week.key"
-        class="relative min-h-[124px]"
+        class="relative"
+        :style="{ minHeight: `${weekMinHeight}px` }"
       >
         <!-- Background 7-column day cells -->
         <div class="absolute inset-0 grid grid-cols-7 gap-px bg-[#18181c] pointer-events-none">
@@ -32,19 +33,19 @@
 
         <!-- Foreground day numbers + sub-day proportional timetable lanes -->
         <div class="relative z-10 flex flex-col">
-          <div class="grid grid-cols-7 pt-1.5 pb-1.5">
+          <div class="grid grid-cols-7 pt-1 pb-1">
             <div
               v-for="day in week.days"
               :key="day.key"
               class="text-center"
             >
               <span
-                class="inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-semibold tabular-nums"
+                class="inline-flex items-center justify-center w-5 h-5 rounded-full text-[11px] font-semibold tabular-nums"
                 :class="
                   day.isToday
                     ? 'bg-red-500 text-white'
                     : day.inCurrentMonth
-                    ? 'text-zinc-300'
+                    ? 'text-zinc-200'
                     : 'text-zinc-600'
                 "
               >
@@ -55,12 +56,13 @@
 
           <div
             v-if="week.lanes.length > 0"
-            class="space-y-1 pb-2.5"
+            class="space-y-0.5 pb-1.5"
           >
             <div
               v-for="(laneBars, laneIdx) in week.lanes"
               :key="`${week.key}-lane-${laneIdx}`"
-              class="relative h-6 w-full"
+              class="relative w-full"
+              :style="{ height: `${barHeight}px` }"
             >
               <button
                 v-for="bar in laneBars"
@@ -68,15 +70,16 @@
                 type="button"
                 :style="{
                   left: `calc(${bar.leftPct}% + ${bar.continuesFromPrev ? 0 : 1}px)`,
-                  width: `calc(${bar.widthPct}% - ${(bar.continuesFromPrev ? 0 : 1) + (bar.continuesToNext ? 0 : 1)}px)`
+                  width: `calc(${bar.widthPct}% - ${(bar.continuesFromPrev ? 0 : 1) + (bar.continuesToNext ? 0 : 1)}px)`,
+                  fontSize: `${barFontSize}px`
                 }"
                 :class="[
-                  'absolute top-0 bottom-0 px-2 text-[11px] font-medium truncate text-left transition flex items-center gap-1.5',
+                  'absolute top-0 bottom-0 px-1.5 font-medium truncate text-left transition flex items-center gap-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60',
                   bar.continuesFromPrev ? 'rounded-l-none' : 'rounded-l-md',
                   bar.continuesToNext ? 'rounded-r-none' : 'rounded-r-md',
-                  barColorClass(bar.entry.type)
+                  barColorClass(bar.entry)
                 ]"
-                :title="bar.entry.title"
+                :title="`${bar.entry.title} · ${formatLocalDateTime(bar.entry.startsAt)} – ${formatLocalDateTime(bar.entry.endsAt)}`"
                 @click="$emit('select', bar.entry)"
               >
                 <span v-if="bar.timeLabel" class="opacity-85 tabular-nums shrink-0">{{ bar.timeLabel }}</span>
@@ -92,11 +95,18 @@
 
 <script setup>
 import { computed } from 'vue'
+import { formatLocalDateTime } from '@/composables/useCalendar'
 
 const props = defineProps({
   currentMonth: { type: Date, required: true },
-  entries: { type: Array, default: () => [] }
+  entries: { type: Array, default: () => [] },
+  zoom: { type: Number, default: 100 }
 })
+
+const zoomScale = computed(() => Math.max(0.6, Math.min(1.5, props.zoom / 100)))
+const weekMinHeight = computed(() => Math.round(96 * zoomScale.value))
+const barHeight = computed(() => Math.round(20 * zoomScale.value))
+const barFontSize = computed(() => Math.max(8, Math.round(10 * zoomScale.value)))
 
 defineEmits(['select'])
 
@@ -109,10 +119,17 @@ function formatTime24(date) {
   return `${hh}:${mm}`
 }
 
-function barColorClass(type) {
-  switch (type) {
+function isTankmas(entry) {
+  return Boolean(entry?.title && entry.title.toLowerCase().includes('tankmas'))
+}
+
+function barColorClass(entry) {
+  if (isTankmas(entry)) {
+    return 'bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500 hover:from-amber-200 hover:to-amber-400 text-[#0b0b0c]'
+  }
+  switch (entry.type) {
     case 'market':
-      return 'bg-amber-600/85 hover:bg-amber-500 text-white'
+      return 'bg-emerald-600/85 hover:bg-emerald-500 text-white'
     case 'drop':
       return 'bg-purple-600/85 hover:bg-purple-500 text-white'
     default:

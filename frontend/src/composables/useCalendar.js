@@ -4,7 +4,7 @@ import { useApi } from './useApi'
 export const CALENDAR_TYPES = [
   { value: 'all', label: 'All' },
   { value: 'event', label: 'Events' },
-  { value: 'market', label: 'Markets and sales' },
+  { value: 'market', label: 'Sales' },
   { value: 'drop', label: 'Twitch drops' }
 ]
 
@@ -16,10 +16,10 @@ export const TYPE_STYLES = {
     dotClass: 'bg-sky-400'
   },
   market: {
-    label: 'Market',
-    badgeClass: 'bg-amber-500/15 text-amber-300',
-    pillClass: 'bg-amber-500/20 text-amber-200 hover:bg-amber-500/30',
-    dotClass: 'bg-amber-400'
+    label: 'Sale',
+    badgeClass: 'bg-emerald-500/15 text-emerald-300',
+    pillClass: 'bg-emerald-500/20 text-emerald-200 hover:bg-emerald-500/30',
+    dotClass: 'bg-emerald-400'
   },
   drop: {
     label: 'Twitch drop',
@@ -60,13 +60,57 @@ export function formatLocalDate(iso) {
   }).format(new Date(iso))
 }
 
+const ZOOM_STORAGE_KEY = 'cupola_calendar_zoom_v1'
+const TYPE_STORAGE_KEY = 'cupola_calendar_type_v1'
+
+function loadSavedType() {
+  try {
+    const raw = localStorage.getItem(TYPE_STORAGE_KEY)
+    if (raw === 'all' || raw === 'event' || raw === 'market' || raw === 'drop') {
+      return raw
+    }
+  } catch {
+    // Ignore storage error
+  }
+  return 'all'
+}
+
+export function persistCalendarType(val) {
+  try {
+    localStorage.setItem(TYPE_STORAGE_KEY, val)
+  } catch {
+    // Ignore storage error
+  }
+}
+
+function loadSavedZoom() {
+  try {
+    const raw = Number(localStorage.getItem(ZOOM_STORAGE_KEY))
+    if (Number.isFinite(raw) && raw >= 60 && raw <= 150) {
+      return raw
+    }
+  } catch {
+    // Ignore storage error
+  }
+  return 100
+}
+
+function persistZoom(val) {
+  try {
+    localStorage.setItem(ZOOM_STORAGE_KEY, String(val))
+  } catch {
+    // Ignore storage error
+  }
+}
+
 export function useCalendar() {
   const api = useApi()
 
   const entries = ref([])
   const isLoading = ref(false)
   const errorMessage = ref('')
-  const selectedType = ref('all')
+  const selectedType = ref(loadSavedType())
+  const zoomLevel = ref(loadSavedZoom())
   const currentMonth = ref(new Date(new Date().getFullYear(), new Date().getMonth(), 1))
   const selectedEntry = ref(null)
 
@@ -133,11 +177,27 @@ export function useCalendar() {
     fetchEntries()
   }
 
+  function zoomIn() {
+    zoomLevel.value = Math.min(150, zoomLevel.value + 10)
+    persistZoom(zoomLevel.value)
+  }
+
+  function zoomOut() {
+    zoomLevel.value = Math.max(60, zoomLevel.value - 10)
+    persistZoom(zoomLevel.value)
+  }
+
+  function resetZoom() {
+    zoomLevel.value = 100
+    persistZoom(100)
+  }
+
   return {
     entries,
     isLoading,
     errorMessage,
     selectedType,
+    zoomLevel,
     currentMonth,
     monthLabel,
     selectedEntry,
@@ -146,6 +206,9 @@ export function useCalendar() {
     fetchEntries,
     prevMonth,
     nextMonth,
-    goToday
+    goToday,
+    zoomIn,
+    zoomOut,
+    resetZoom
   }
 }

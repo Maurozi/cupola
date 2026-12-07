@@ -30,7 +30,7 @@ func main() {
 	if err := calStore.SeedIfEmpty(context.Background(), calendar.DefaultSeedEntries(time.Now().UTC())); err != nil {
 		log.Fatalf("failed to seed calendar store: %v", err)
 	}
-	calService := calendar.NewService(calStore, wgClient, cfg.AdminAccountIDs, cfg.AdminAPIKey)
+	calService := calendar.NewService(calStore)
 	calIngestor := calendar.NewIngestor()
 
 	api := handlers.NewAPI(wgClient, encService, commanderService, calService)
@@ -47,17 +47,12 @@ func main() {
 	mux.HandleFunc("GET /api/render-proxy", api.RenderProxy)
 	mux.HandleFunc("GET /api/auth/login-url", api.GetAuthLoginURL)
 	mux.HandleFunc("POST /api/auth/logout", api.PostAuthLogout)
+	mux.HandleFunc("GET /api/auth/owned-tanks", api.GetAuthOwnedTanks)
 
 	mux.HandleFunc("GET /api/calendar/entries", calLimiter.Middleware(api.GetCalendarEntries))
 	mux.HandleFunc("GET /api/calendar/entries/{id}", calLimiter.Middleware(api.GetCalendarEntry))
 	mux.HandleFunc("GET /api/calendar/feed.ics", calLimiter.Middleware(api.GetCalendarFeedICS))
 	mux.HandleFunc("GET /api/calendar/entries/{id}/event.ics", calLimiter.Middleware(api.GetCalendarEntryICS))
-	mux.HandleFunc("GET /api/admin/calendar/status", api.GetAdminCalendarStatus)
-	mux.HandleFunc("GET /api/admin/calendar/entries", api.GetAdminCalendarEntries)
-	mux.HandleFunc("POST /api/admin/calendar/entries", api.CreateAdminCalendarEntry)
-	mux.HandleFunc("PUT /api/admin/calendar/entries/{id}", api.UpdateAdminCalendarEntry)
-	mux.HandleFunc("DELETE /api/admin/calendar/entries/{id}", api.DeleteAdminCalendarEntry)
-	mux.HandleFunc("POST /api/admin/calendar/sync", api.SyncAdminCalendarEU)
 
 	server := &http.Server{
 		Addr:              ":" + cfg.Port,
@@ -108,8 +103,8 @@ func main() {
 func corsMiddleware(allowedOrigin string, next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Access-Control-Allow-Origin", allowedOrigin)
-		w.Header().Set("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS")
-		w.Header().Set("Access-Control-Allow-Headers", "Content-Type, Authorization, X-WG-Realm, X-WG-Account-Id, X-Admin-Key")
+		w.Header().Set("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+		w.Header().Set("Access-Control-Allow-Headers", "Content-Type, Authorization, X-WG-Realm, X-WG-Account-Id, X-WG-Nickname")
 		if r.Method == http.MethodOptions {
 			w.WriteHeader(http.StatusNoContent)
 			return

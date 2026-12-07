@@ -262,8 +262,10 @@ func (s *FileStore) UpsertByExternalKey(ctx context.Context, input EntryInput) (
 		return existing, false, nil
 	}
 	if existing.Title == input.Title &&
+		existing.Summary == input.Summary &&
 		existing.StartsAt.Equal(input.StartsAt.UTC()) &&
-		existing.EndsAt.Equal(input.EndsAt.UTC()) {
+		existing.EndsAt.Equal(input.EndsAt.UTC()) &&
+		rewardsEqual(existing.Rewards, input.Rewards) {
 		return existing, false, nil
 	}
 	updated, err := s.Update(ctx, existing.ID, input)
@@ -304,6 +306,18 @@ func (s *FileStore) SeedIfEmpty(ctx context.Context, entries []EntryInput) error
 		}
 	}
 	return nil
+}
+
+func rewardsEqual(a, b []RewardItem) bool {
+	if len(a) != len(b) {
+		return false
+	}
+	for i := range a {
+		if a[i].Label != b[i].Label || a[i].TankID != b[i].TankID {
+			return false
+		}
+	}
+	return true
 }
 
 func containsRealm(realms []string, target string) bool {

@@ -5,7 +5,7 @@ export const TIER_GRADES = ['S', 'A', 'B', 'C', 'D', 'F']
 
 export const TIER_META = {
   S: {
-    word: 'Meta / Godlike',
+    word: 'Amazing',
     score: 6,
     textClass: 'text-purple-400',
     activeBtnClass: 'bg-purple-500 text-white',
@@ -49,7 +49,7 @@ export const TIER_META = {
   NONE: {
     word: 'Unranked',
     score: 0,
-    textClass: 'text-zinc-500',
+    textClass: 'text-zinc-400',
     activeBtnClass: 'bg-white text-[#0b0b0c]',
     rowBadgeClass: 'bg-zinc-800 text-zinc-400'
   }
@@ -74,11 +74,11 @@ export const REALMS = [
 ]
 
 export const VEHICLE_CLASSES = [
-  { key: 'ALL', label: 'All Classes' },
-  { key: 'heavyTank', label: 'Heavy Tanks' },
-  { key: 'mediumTank', label: 'Medium Tanks' },
-  { key: 'lightTank', label: 'Light Tanks' },
-  { key: 'AT_SPG', label: 'Tank Destroyers' },
+  { key: 'ALL', label: 'All classes' },
+  { key: 'heavyTank', label: 'Heavy tanks' },
+  { key: 'mediumTank', label: 'Medium tanks' },
+  { key: 'lightTank', label: 'Light tanks' },
+  { key: 'AT_SPG', label: 'Tank destroyers' },
   { key: 'SPG', label: 'SPGs' }
 ]
 

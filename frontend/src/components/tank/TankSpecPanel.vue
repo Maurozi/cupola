@@ -3,9 +3,9 @@
     <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
       <div>
         <h3 class="text-sm font-semibold text-white">Vehicle specifications</h3>
-        <p class="text-[11px] text-garage-muted mt-1 max-w-2xl">
+        <p class="text-[11px] text-zinc-400 mt-1 max-w-2xl">
           Stock configuration from the official Wargaming <code class="text-zinc-400">encyclopedia</code> API.
-          Values match in-game stock/base for the default module layout. Sites like tanks.gg also show derived lines (reload with crew skills, pen at 500&nbsp;m, module HP, terrain resistance) that are <span class="text-zinc-300">not</span> exposed in this API.
+          Values match in-game stock/base for the default module layout. Sites like tanks.gg also show derived lines (reload with crew skills, pen at 500&nbsp;m, module HP, terrain resistance) that are <span class="text-zinc-200">not</span> exposed in this API.
         </p>
       </div>
     </div>

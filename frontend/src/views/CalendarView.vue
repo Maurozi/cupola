@@ -1,10 +1,10 @@
 <template>
-  <main class="w-full px-4 sm:px-6 lg:px-8 py-6">
-    <div class="mb-6">
-      <h1 class="font-large-header text-2xl sm:text-3xl font-semibold text-white tracking-tight">
-        Events, markets and Twitch drops
+  <main class="w-full px-4 sm:px-6 lg:px-8 py-3.5">
+    <div class="mb-3.5">
+      <h1 class="font-large-header text-lg sm:text-xl font-semibold text-white tracking-tight">
+        Events, sales and Twitch drops
       </h1>
-      <p class="text-sm text-zinc-400 mt-1">
+      <p class="text-xs text-zinc-400 mt-0.5">
         Upcoming World of Tanks events, Armory and Black Market windows, and Twitch drop campaigns in your local time.
       </p>
     </div>
@@ -12,12 +12,14 @@
     <CalendarToolbar
       :month-label="monthLabel"
       :selected-type="selectedType"
-      :is-admin="isAdmin"
+      :zoom-level="zoomLevel"
       @prev="prevMonth"
       @next="nextMonth"
-      @today="goToday"
+      @today="onReset"
       @update:selected-type="onFilterChange($event)"
-      @subscribe="subscribeOpen = true"
+      @zoom-in="zoomIn"
+      @zoom-out="zoomOut"
+      @reset-zoom="resetZoom"
     />
 
     <div v-if="isLoading" class="py-16 flex justify-center">
@@ -26,67 +28,87 @@
 
     <div
       v-else-if="errorMessage"
-      class="rounded-xl bg-rose-500/10 p-4 text-sm text-rose-300"
+      class="rounded-xl bg-rose-500/10 p-4 text-xs text-rose-300 flex items-center justify-between gap-3"
     >
-      {{ errorMessage }}
+      <span>{{ errorMessage }}</span>
+      <button
+        type="button"
+        class="h-7 px-2.5 rounded-lg text-[11px] font-semibold bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 transition inline-flex items-center shrink-0"
+        @click="fetchEntries"
+      >
+        Retry
+      </button>
     </div>
 
-    <div v-else class="overflow-x-auto">
-      <MonthGrid
-        class="min-w-[720px]"
-        :current-month="currentMonth"
-        :entries="entries"
-        @select="selectedEntry = $event"
-      />
+    <div v-else class="space-y-2.5">
+      <div class="flex items-center flex-wrap gap-4 text-[11px] text-zinc-400">
+        <span class="inline-flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-sky-500"></span>
+          <span>Event</span>
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span>Sale</span>
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-purple-500"></span>
+          <span>Twitch drop</span>
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-yellow-400"></span>
+          <span>Tankmass</span>
+        </span>
+      </div>
+
+      <div class="overflow-x-auto">
+        <MonthGrid
+          class="min-w-[720px]"
+          :current-month="currentMonth"
+          :entries="entries"
+          :zoom="zoomLevel"
+          @select="selectedEntry = $event"
+        />
+      </div>
     </div>
 
-    <footer class="mt-10 pt-6 text-[11px] text-zinc-500 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+    <footer class="mt-5 pt-3 text-[10px] text-zinc-400 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
       <span>Cupola is an independent fan site and is not affiliated with Wargaming.net.</span>
       <span>All dates are shown in your browser's local timezone.</span>
     </footer>
 
     <EntryDetailDrawer :entry="selectedEntry" @close="selectedEntry = null" />
-    <SubscribeModal
-      :open="subscribeOpen"
-      :selected-type="selectedType"
-      @close="subscribeOpen = false"
-    />
   </main>
 </template>
 
 <script setup>
-import { onMounted, ref, watch } from 'vue'
+import { onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import CalendarToolbar from '@/components/calendar/CalendarToolbar.vue'
 import EntryDetailDrawer from '@/components/calendar/EntryDetailDrawer.vue'
 import MonthGrid from '@/components/calendar/MonthGrid.vue'
-import SubscribeModal from '@/components/calendar/SubscribeModal.vue'
 import LoadingSpinner from '@/components/layout/LoadingSpinner.vue'
-import { useApi } from '@/composables/useApi'
-import { useAuth } from '@/composables/useAuth'
-import { useCalendar } from '@/composables/useCalendar'
+import { persistCalendarType, useCalendar } from '@/composables/useCalendar'
 
 const route = useRoute()
 const router = useRouter()
-const api = useApi()
-const { session, isAuthenticated } = useAuth()
 
 const {
   entries,
   isLoading,
   errorMessage,
   selectedType,
+  zoomLevel,
   currentMonth,
   monthLabel,
   selectedEntry,
   fetchEntries,
   prevMonth,
   nextMonth,
-  goToday
+  goToday,
+  zoomIn,
+  zoomOut,
+  resetZoom
 } = useCalendar()
-
-const subscribeOpen = ref(false)
-const isAdmin = ref(false)
 
 function syncQueryParams() {
   const query = {}
@@ -96,33 +118,24 @@ function syncQueryParams() {
 
 function onFilterChange(val) {
   selectedType.value = val
+  persistCalendarType(val)
   syncQueryParams()
   fetchEntries()
 }
 
-async function checkAdmin() {
-  if (!isAuthenticated.value || !session.value) {
-    isAdmin.value = false
-    return
-  }
-  try {
-    const res = await api.getAdminCalendarStatus({
-      accessToken: session.value.accessToken,
-      accountId: session.value.accountId,
-      realm: session.value.realm
-    })
-    isAdmin.value = Boolean(res?.isAdmin)
-  } catch {
-    isAdmin.value = false
-  }
+function onReset() {
+  selectedType.value = 'all'
+  persistCalendarType('all')
+  syncQueryParams()
+  goToday()
 }
 
-watch(isAuthenticated, checkAdmin)
-
 onMounted(() => {
-  if (typeof route.query.type === 'string') selectedType.value = route.query.type
+  if (typeof route.query.type === 'string') {
+    selectedType.value = route.query.type
+    persistCalendarType(route.query.type)
+  }
 
   fetchEntries()
-  checkAdmin()
 })
 </script>

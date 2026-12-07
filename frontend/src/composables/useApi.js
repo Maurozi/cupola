@@ -9,23 +9,6 @@ async function requestJson(path, options = {}) {
   return data
 }
 
-function buildAdminHeaders(auth = {}, extra = {}) {
-  const headers = { ...extra }
-  if (auth.accessToken) {
-    headers.Authorization = `Bearer ${auth.accessToken}`
-  }
-  if (auth.realm) {
-    headers['X-WG-Realm'] = auth.realm
-  }
-  if (auth.accountId) {
-    headers['X-WG-Account-Id'] = String(auth.accountId)
-  }
-  if (auth.adminKey) {
-    headers['X-Admin-Key'] = auth.adminKey
-  }
-  return headers
-}
-
 export function useApi() {
   return {
     getMeta(realm = 'eu') {
@@ -74,6 +57,17 @@ export function useApi() {
       }).catch(() => {})
     },
 
+    getOwnedTankIds({ accessToken, accountId, nickname = '', realm = 'eu' } = {}) {
+      return requestJson('/api/auth/owned-tanks', {
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+          'X-WG-Account-Id': String(accountId || ''),
+          'X-WG-Nickname': nickname || '',
+          'X-WG-Realm': realm
+        }
+      })
+    },
+
     getCalendarEntries({ from, to, type, realm } = {}) {
       const params = new URLSearchParams()
       if (from) params.set('from', from)
@@ -99,53 +93,6 @@ export function useApi() {
 
     buildCalendarEntryIcsUrl(id) {
       return `${API_BASE}/api/calendar/entries/${encodeURIComponent(id)}/event.ics`
-    },
-
-    getAdminCalendarStatus(auth = {}) {
-      return requestJson('/api/admin/calendar/status', {
-        headers: buildAdminHeaders(auth)
-      })
-    },
-
-    getAdminCalendarEntries({ status, type, realm } = {}, auth = {}) {
-      const params = new URLSearchParams()
-      if (status && status !== 'all') params.set('status', status)
-      if (type && type !== 'all') params.set('type', type)
-      if (realm && realm !== 'all') params.set('realm', realm)
-      const q = params.toString() ? `?${params.toString()}` : ''
-      return requestJson(`/api/admin/calendar/entries${q}`, {
-        headers: buildAdminHeaders(auth)
-      })
-    },
-
-    createAdminCalendarEntry(payload, auth = {}) {
-      return requestJson('/api/admin/calendar/entries', {
-        method: 'POST',
-        headers: buildAdminHeaders(auth, { 'Content-Type': 'application/json' }),
-        body: JSON.stringify(payload)
-      })
-    },
-
-    updateAdminCalendarEntry(id, payload, auth = {}) {
-      return requestJson(`/api/admin/calendar/entries/${encodeURIComponent(id)}`, {
-        method: 'PUT',
-        headers: buildAdminHeaders(auth, { 'Content-Type': 'application/json' }),
-        body: JSON.stringify(payload)
-      })
-    },
-
-    deleteAdminCalendarEntry(id, auth = {}) {
-      return requestJson(`/api/admin/calendar/entries/${encodeURIComponent(id)}`, {
-        method: 'DELETE',
-        headers: buildAdminHeaders(auth)
-      })
-    },
-
-    syncAdminCalendarEU(auth = {}) {
-      return requestJson('/api/admin/calendar/sync', {
-        method: 'POST',
-        headers: buildAdminHeaders(auth)
-      })
     }
   }
 }

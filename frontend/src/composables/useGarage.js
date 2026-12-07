@@ -1,19 +1,29 @@
-import { computed, reactive, ref } from 'vue'
+import { computed, reactive, ref, watch } from 'vue'
 import { DEFAULT_WG_REALM, NATIONS, STORAGE_KEY, TIER_GRADES, TIER_META } from '@/constants/wot'
 import { useApi } from './useApi'
 import { useRatings } from './useRatings'
 import { useToast } from './useToast'
 
-const tanks = ref([])
+const baseTanks = ref([])
+const personalStatsByTankId = reactive({})
 const wgNickname = ref('')
 const wgRealm = ref(DEFAULT_WG_REALM)
 const commanderProfile = ref(null)
 const lastSyncedAt = ref(null)
 const isLoading = ref(false)
-const loadingText = ref('Syncing vehicles...')
+const loadingText = ref('Loading vehicles...')
 const detailCache = reactive({})
 
-const filters = reactive({
+const tanks = computed(() =>
+  baseTanks.value.map((t) => {
+    const stats = personalStatsByTankId[t.tankId]
+    return stats ? { ...t, ...stats } : t
+  })
+)
+
+const FILTERS_STORAGE_KEY = 'cupola_garage_filters_v1'
+
+const DEFAULT_FILTERS = {
   classType: 'ALL',
   tier: 'ALL',
   nation: 'ALL',
@@ -21,7 +31,40 @@ const filters = reactive({
   rating: 'ALL',
   search: '',
   sort: 'rating_desc'
-})
+}
+
+function loadSavedFilters() {
+  try {
+    const raw = localStorage.getItem(FILTERS_STORAGE_KEY)
+    if (!raw) return { ...DEFAULT_FILTERS }
+    const parsed = JSON.parse(raw)
+    return {
+      classType: typeof parsed.classType === 'string' ? parsed.classType : DEFAULT_FILTERS.classType,
+      tier: typeof parsed.tier === 'string' ? parsed.tier : DEFAULT_FILTERS.tier,
+      nation: typeof parsed.nation === 'string' ? parsed.nation : DEFAULT_FILTERS.nation,
+      status: typeof parsed.status === 'string' ? parsed.status : DEFAULT_FILTERS.status,
+      rating: typeof parsed.rating === 'string' ? parsed.rating : DEFAULT_FILTERS.rating,
+      search: typeof parsed.search === 'string' ? parsed.search : DEFAULT_FILTERS.search,
+      sort: typeof parsed.sort === 'string' ? parsed.sort : DEFAULT_FILTERS.sort
+    }
+  } catch {
+    return { ...DEFAULT_FILTERS }
+  }
+}
+
+const filters = reactive(loadSavedFilters())
+
+watch(
+  filters,
+  (val) => {
+    try {
+      localStorage.setItem(FILTERS_STORAGE_KEY, JSON.stringify({ ...val }))
+    } catch {
+      // Ignore storage quota errors
+    }
+  },
+  { deep: true }
+)
 
 function persistGarageSession() {
   try {
@@ -31,10 +74,11 @@ function persistGarageSession() {
       STORAGE_KEY,
       JSON.stringify({
         ...existing,
-        tanks: tanks.value,
+        baseTanks: baseTanks.value,
         wgNickname: wgNickname.value,
         wgRealm: wgRealm.value,
         commanderProfile: commanderProfile.value,
+        personalStatsByTankId: { ...personalStatsByTankId },
         lastSyncedAt: lastSyncedAt.value
       })
     )
@@ -48,10 +92,13 @@ export function loadSavedGarageSession() {
     const raw = localStorage.getItem(STORAGE_KEY)
     if (!raw) return
     const parsed = JSON.parse(raw)
-    if (Array.isArray(parsed.tanks)) tanks.value = parsed.tanks
+    if (Array.isArray(parsed.baseTanks)) baseTanks.value = parsed.baseTanks
     if (typeof parsed.wgNickname === 'string') wgNickname.value = parsed.wgNickname
     if (parsed.wgRealm) wgRealm.value = parsed.wgRealm
     if (parsed.commanderProfile) commanderProfile.value = parsed.commanderProfile
+    if (parsed.personalStatsByTankId && typeof parsed.personalStatsByTankId === 'object') {
+      Object.assign(personalStatsByTankId, parsed.personalStatsByTankId)
+    }
     if (parsed.lastSyncedAt) lastSyncedAt.value = parsed.lastSyncedAt
   } catch {
     // Ignore malformed state
@@ -148,21 +195,16 @@ export function useGarage() {
   })
 
   async function fetchTankopediaVehicles(silent = false) {
-    if (!silent) {
+    if (!silent && baseTanks.value.length === 0) {
       isLoading.value = true
       loadingText.value = 'Fetching vehicles from Wargaming Tankopedia...'
     }
     try {
-      const data = await api.getTanks({
-        realm: wgRealm.value,
-        tier: filters.tier,
-        nation: filters.nation,
-        type: filters.classType
-      })
-      tanks.value = data.tanks || []
+      const data = await api.getTanks({ realm: DEFAULT_WG_REALM })
+      baseTanks.value = data.tanks || []
       persistGarageSession()
       if (!silent) {
-        showToast(`Loaded ${tanks.value.length} vehicles`)
+        showToast(`Loaded ${baseTanks.value.length} vehicles`)
       }
     } catch (err) {
       if (!silent) {
@@ -173,62 +215,45 @@ export function useGarage() {
     }
   }
 
-  async function syncPersonalGarage(nicknameInput, realmInput, silent = false) {
-    const nick = (nicknameInput ?? wgNickname.value).trim()
-    const realm = realmInput || wgRealm.value || DEFAULT_WG_REALM
-    if (!nick) {
-      showToast('Enter a World of Tanks player nickname first')
-      return
-    }
-    if (!silent) {
-      isLoading.value = true
-      loadingText.value = `Looking up commander ${nick}...`
-    }
-    try {
-      const data = await api.getCommanderGarage(realm, nick)
-      wgNickname.value = data.profile?.nickname || nick
-      wgRealm.value = realm
-      commanderProfile.value = data.profile
-      tanks.value = data.tanks || []
-      lastSyncedAt.value = Date.now()
-      persistGarageSession()
-      if (!silent) {
-        showToast(`Synced ${wgNickname.value}'s roster`)
-      }
-    } catch (err) {
-      showToast(err.message || 'Commander lookup failed')
-    } finally {
-      isLoading.value = false
-    }
-  }
-
-  async function loadRandomCommander(realmInput) {
-    const realm = realmInput || wgRealm.value || DEFAULT_WG_REALM
-    isLoading.value = true
-    loadingText.value = 'Finding a random commander...'
-    try {
-      const { nickname } = await api.getRandomCommander(realm, wgNickname.value)
-      await syncPersonalGarage(nickname, realm, false)
-      return nickname
-    } catch (err) {
-      isLoading.value = false
-      showToast(err.message)
-      return ''
-    }
-  }
-
-  async function loadAllTanks() {
+  function clearPersonalStats() {
     wgNickname.value = ''
     commanderProfile.value = null
+    for (const key of Object.keys(personalStatsByTankId)) {
+      delete personalStatsByTankId[key]
+    }
     persistGarageSession()
-    await fetchTankopediaVehicles(false)
   }
 
-  async function refreshCurrentRoster() {
-    if (wgNickname.value) {
-      await syncPersonalGarage(wgNickname.value, wgRealm.value, false)
-    } else {
-      await fetchTankopediaVehicles(false)
+  async function syncPersonalStats(nicknameInput, silent = true) {
+    const nick = (nicknameInput || '').trim()
+    if (!nick) {
+      clearPersonalStats()
+      return
+    }
+    try {
+      const data = await api.getCommanderGarage(DEFAULT_WG_REALM, nick)
+      wgNickname.value = data.profile?.nickname || nick
+      wgRealm.value = DEFAULT_WG_REALM
+      commanderProfile.value = data.profile || null
+      for (const key of Object.keys(personalStatsByTankId)) {
+        delete personalStatsByTankId[key]
+      }
+      for (const t of data.tanks || []) {
+        if (t.tankId) {
+          personalStatsByTankId[t.tankId] = {
+            battles: t.battles,
+            winRate: t.winRate,
+            avgDamage: t.avgDamage,
+            markOfMastery: t.markOfMastery
+          }
+        }
+      }
+      lastSyncedAt.value = Date.now()
+      persistGarageSession()
+    } catch (err) {
+      if (!silent) {
+        showToast(err.message || 'Unable to load personal stats')
+      }
     }
   }
 
@@ -240,9 +265,6 @@ export function useGarage() {
     filters.rating = 'ALL'
     filters.search = ''
     filters.sort = 'rating_desc'
-    if (!wgNickname.value) {
-      fetchTankopediaVehicles(false)
-    }
   }
 
   function findTankById(tankId) {
@@ -255,9 +277,9 @@ export function useGarage() {
     const data = await api.getTankDetail(numericId, wgRealm.value)
     detailCache[numericId] = data
     if (data.tank) {
-      const idx = tanks.value.findIndex((t) => t.tankId === Number(numericId))
+      const idx = baseTanks.value.findIndex((t) => t.tankId === Number(numericId))
       if (idx >= 0) {
-        tanks.value[idx] = { ...tanks.value[idx], ...data.tank }
+        baseTanks.value[idx] = { ...baseTanks.value[idx], ...data.tank }
       }
     }
     return data
@@ -275,10 +297,8 @@ export function useGarage() {
     filteredTanks,
     statsSummary,
     fetchTankopediaVehicles,
-    syncPersonalGarage,
-    loadRandomCommander,
-    loadAllTanks,
-    refreshCurrentRoster,
+    syncPersonalStats,
+    clearPersonalStats,
     resetAllFilters,
     findTankById,
     fetchTankDetailByNumericId

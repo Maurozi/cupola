@@ -1,17 +1,17 @@
 <template>
-  <section v-if="commanderProfile" class="bg-garage-panel/90 backdrop-blur-md rounded-xl p-5">
-    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-      <div class="flex items-center gap-3.5">
-        <div class="min-w-[4.25rem] h-10 px-3 rounded-lg bg-[#17171b] flex items-center justify-center shrink-0">
-          <span class="text-xs font-bold tracking-wider text-white">
+  <section v-if="commanderProfile" class="bg-garage-panel rounded-xl p-3.5">
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="min-w-[3.5rem] h-8 px-2.5 rounded-lg bg-[#17171b] flex items-center justify-center shrink-0">
+          <span class="text-[11px] font-bold tracking-wider text-white">
             {{ commanderProfile.clanTag ? `[${commanderProfile.clanTag}]` : 'SOLO' }}
           </span>
         </div>
         <div>
-          <h2 class="font-large-header text-xl font-semibold text-white tracking-tight">
+          <h2 class="font-large-header text-base font-semibold text-white tracking-tight">
             {{ commanderProfile.nickname }}
           </h2>
-          <p class="text-xs text-garage-muted">
+          <p class="text-[11px] text-zinc-400">
             {{
               commanderProfile.clanName
                 ? `${commanderProfile.clanName} • Public service record`
@@ -21,34 +21,34 @@
         </div>
       </div>
 
-      <div class="grid grid-cols-2 sm:grid-cols-5 gap-4 lg:gap-6">
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 lg:gap-5">
         <div>
-          <div class="text-[11px] text-garage-muted">WTR / rating</div>
-          <div class="font-large-header text-lg font-semibold text-white">
+          <div class="text-[10px] text-zinc-400">WTR / rating</div>
+          <div class="font-large-header text-sm font-semibold text-white">
             {{ Number(commanderProfile.globalRating || 0).toLocaleString() }}
           </div>
         </div>
         <div>
-          <div class="text-[11px] text-garage-muted">Win rate</div>
-          <div class="font-large-header text-lg font-semibold text-emerald-400">
+          <div class="text-[10px] text-zinc-400">Win rate</div>
+          <div class="font-large-header text-sm font-semibold text-emerald-400">
             {{ Number(commanderProfile.winRate || 0).toFixed(2) }}%
           </div>
         </div>
         <div>
-          <div class="text-[11px] text-garage-muted">Total battles</div>
-          <div class="font-large-header text-lg font-semibold text-white">
+          <div class="text-[10px] text-zinc-400">Total battles</div>
+          <div class="font-large-header text-sm font-semibold text-white">
             {{ Number(commanderProfile.battles || 0).toLocaleString() }}
           </div>
         </div>
         <div>
-          <div class="text-[11px] text-garage-muted">Avg damage</div>
-          <div class="font-large-header text-lg font-semibold text-zinc-200">
+          <div class="text-[10px] text-zinc-400">Avg damage</div>
+          <div class="font-large-header text-sm font-semibold text-white">
             {{ Number(commanderProfile.avgDamage || 0).toLocaleString() }}
           </div>
         </div>
         <div>
-          <div class="text-[11px] text-garage-muted">Max XP / kills</div>
-          <div class="font-large-header text-lg font-semibold text-zinc-300">
+          <div class="text-[10px] text-zinc-400">Max XP / kills</div>
+          <div class="font-large-header text-sm font-semibold text-white">
             {{ Number(commanderProfile.maxXp || 0).toLocaleString() }} / {{ commanderProfile.maxFrags || 0 }}
           </div>
         </div>

@@ -1,28 +1,26 @@
 <template>
   <div
     v-if="entry"
-    class="fixed inset-0 z-50 flex justify-end bg-black/60 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    :aria-label="entry.title"
+    class="fixed inset-0 z-50 flex justify-end bg-black/60"
     @click.self="$emit('close')"
   >
     <aside class="w-full max-w-md bg-[#111113] h-full overflow-y-auto p-6 flex flex-col gap-5">
       <div class="flex items-start justify-between gap-3">
         <div class="flex items-center gap-2 flex-wrap">
           <span
-            class="px-2 py-0.5 rounded text-[11px] font-semibold uppercase"
+            class="px-2 py-0.5 rounded text-[11px] font-semibold"
             :class="typeStyle.badgeClass"
           >
             {{ typeStyle.label }}
           </span>
           <span
-            v-if="entry.subtype"
-            class="px-2 py-0.5 rounded text-[11px] font-medium uppercase bg-[#1a1a1f] text-zinc-300"
+            v-if="isTankmas"
+            class="px-2 py-0.5 rounded text-[11px] font-semibold bg-amber-400/20 text-amber-300"
           >
-            {{ entry.subtype.replace('_', ' ') }}
-          </span>
-          <span
-            class="px-2 py-0.5 rounded text-[11px] font-medium capitalize bg-[#1a1a1f] text-zinc-400"
-          >
-            {{ entry.confidence }}
+            Tankmass
           </span>
         </div>
 
@@ -38,22 +36,22 @@
 
       <div>
         <h2 class="text-xl font-semibold text-white leading-snug">{{ entry.title }}</h2>
-        <p v-if="entry.summary" class="mt-2 text-sm text-zinc-300 leading-relaxed">{{ entry.summary }}</p>
+        <p v-if="entry.summary" class="mt-2 text-sm text-zinc-200 leading-relaxed">{{ entry.summary }}</p>
       </div>
 
       <div class="rounded-xl bg-[#141417] p-4 space-y-2.5 text-xs">
         <div class="flex justify-between gap-4">
           <span class="text-zinc-400">Starts (local)</span>
-          <span class="text-zinc-100 font-medium tabular-nums">{{ formatLocalDateTime(entry.startsAt) }}</span>
+          <span class="text-white font-medium tabular-nums">{{ formatLocalDateTime(entry.startsAt) }}</span>
         </div>
         <div class="flex justify-between gap-4">
           <span class="text-zinc-400">Ends (local)</span>
-          <span class="text-zinc-100 font-medium tabular-nums">{{ formatLocalDateTime(entry.endsAt) }}</span>
+          <span class="text-white font-medium tabular-nums">{{ formatLocalDateTime(entry.endsAt) }}</span>
         </div>
       </div>
 
       <div v-if="entry.rewards && entry.rewards.length > 0" class="space-y-2">
-        <h3 class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Rewards and highlights</h3>
+        <h3 class="text-xs font-semibold text-zinc-400">Rewards and highlights</h3>
         <div class="flex flex-wrap gap-2">
           <template v-for="(rw, idx) in entry.rewards" :key="idx">
             <router-link
@@ -76,11 +74,11 @@
         </div>
       </div>
 
-      <div class="mt-auto pt-4 flex flex-col gap-2.5">
+      <div class="mt-auto pt-4 flex flex-col gap-2">
         <a
           :href="entryIcsUrl"
           download
-          class="w-full py-2.5 px-4 rounded-lg text-xs font-semibold bg-white hover:bg-zinc-200 text-[#0b0b0c] text-center transition"
+          class="w-full h-8 px-3 rounded-lg text-[11px] font-semibold bg-white hover:bg-zinc-200 text-[#0b0b0c] transition inline-flex items-center justify-center"
         >
           Add to calendar (.ics)
         </a>
@@ -90,7 +88,7 @@
           :href="entry.sourceUrl"
           target="_blank"
           rel="noopener noreferrer"
-          class="w-full py-2.5 px-4 rounded-lg text-xs font-medium bg-[#141417] hover:bg-[#1c1c21] text-zinc-200 transition inline-flex items-center justify-center gap-1.5"
+          class="w-full h-8 px-3 rounded-lg text-[11px] font-medium bg-[#141417] hover:bg-[#1c1c21] text-zinc-200 transition inline-flex items-center justify-center gap-1.5"
         >
           <span>View source ({{ entry.sourceName || 'Official link' }})</span>
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -103,7 +101,7 @@
 </template>
 
 <script setup>
-import { computed } from 'vue'
+import { computed, onMounted, onUnmounted } from 'vue'
 import { useApi } from '@/composables/useApi'
 import { TYPE_STYLES, formatLocalDateTime } from '@/composables/useCalendar'
 
@@ -111,7 +109,16 @@ const props = defineProps({
   entry: { type: Object, default: null }
 })
 
-defineEmits(['close'])
+const emit = defineEmits(['close'])
+
+function onKeydown(e) {
+  if (e.key === 'Escape' && props.entry) {
+    emit('close')
+  }
+}
+
+onMounted(() => window.addEventListener('keydown', onKeydown))
+onUnmounted(() => window.removeEventListener('keydown', onKeydown))
 
 const api = useApi()
 
@@ -119,6 +126,10 @@ const typeStyle = computed(() => {
   if (!props.entry) return TYPE_STYLES.event
   return TYPE_STYLES[props.entry.type] || TYPE_STYLES.event
 })
+
+const isTankmas = computed(() =>
+  Boolean(props.entry?.title && props.entry.title.toLowerCase().includes('tankmas'))
+)
 
 const entryIcsUrl = computed(() => {
   if (!props.entry) return '#'

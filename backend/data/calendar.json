@@ -1,5 +1,5 @@
 {
-  "nextId": 23,
+  "nextId": 44,
   "entries": [
     {
       "id": 1,
@@ -28,8 +28,8 @@
       "status": "confirmed",
       "confidence": "official",
       "externalKey": "wot-eu:holiday-ops-2027",
-      "createdAt": "2026-12-07T11:10:12.4344575Z",
-      "updatedAt": "2026-12-07T11:10:12.4344575Z"
+      "createdAt": "2026-12-07T13:15:20.6919479Z",
+      "updatedAt": "2026-12-07T13:15:20.6919479Z"
     },
     {
       "id": 2,
@@ -55,8 +55,8 @@
       "status": "confirmed",
       "confidence": "official",
       "externalKey": "wot-eu:advent-calendar-2026",
-      "createdAt": "2026-12-07T11:10:12.436778Z",
-      "updatedAt": "2026-12-07T11:10:12.436778Z"
+      "createdAt": "2026-12-07T13:15:20.6940738Z",
+      "updatedAt": "2026-12-07T13:15:20.6940738Z"
     },
     {
       "id": 3,
@@ -85,8 +85,8 @@
       "status": "confirmed",
       "confidence": "official",
       "externalKey": "wot-eu:holiday-ops-2027-large-boxes",
-      "createdAt": "2026-12-07T11:10:12.4400713Z",
-      "updatedAt": "2026-12-07T11:10:12.4400713Z"
+      "createdAt": "2026-12-07T13:15:20.6960837Z",
+      "updatedAt": "2026-12-07T13:15:20.6960837Z"
     },
     {
       "id": 4,
@@ -109,8 +109,8 @@
       "status": "confirmed",
       "confidence": "official",
       "externalKey": "wot-eu:december-offers-2026-week-2",
-      "createdAt": "2026-12-07T11:10:12.4422998Z",
-      "updatedAt": "2026-12-07T11:10:12.4422998Z"
+      "createdAt": "2026-12-07T13:15:20.6976435Z",
+      "updatedAt": "2026-12-07T13:15:20.6976435Z"
     },
     {
       "id": 5,
@@ -136,8 +136,8 @@
       "status": "confirmed",
       "confidence": "official",
       "externalKey": "wot-eu:winter-raid-2026",
-      "createdAt": "2026-12-07T11:10:12.4464479Z",
-      "updatedAt": "2026-12-07T11:10:12.4464479Z"
+      "createdAt": "2026-12-07T13:15:20.6986528Z",
+      "updatedAt": "2026-12-07T13:15:20.6986528Z"
     },
     {
       "id": 6,
@@ -163,18 +163,385 @@
       "status": "confirmed",
       "confidence": "official",
       "externalKey": "wot-eu:tankmas-bovington-2026",
-      "createdAt": "2026-12-07T11:10:12.4489003Z",
-      "updatedAt": "2026-12-07T11:10:12.4489003Z"
+      "createdAt": "2026-12-07T13:15:20.7008782Z",
+      "updatedAt": "2026-12-07T13:15:20.7008782Z"
     },
     {
       "id": 7,
+      "type": "market",
+      "title": "A Flurry of Offers: Four Festive Premiums for Week 2!",
+      "summary": "Treat your Garage to the EMIL 1951, Turtle Mk. I, T-44-100, or FV1066 Senlac! Explore offers for gold, with bundles full of festive extras. Read more Discuss",
+      "rewards": [],
+      "startsAt": "2026-12-04T06:00:00Z",
+      "endsAt": "2027-01-11T06:00:00Z",
+      "realms": [
+        "eu"
+      ],
+      "sourceUrl": "https://worldoftanks.eu/en/news/specials/december-offers-2026-week-2/",
+      "sourceName": "World of Tanks EU",
+      "status": "confirmed",
+      "confidence": "official",
+      "externalKey": "wot-eu-rss:https://worldoftanks.eu/en/news/specials/december-offers-2026-week-2/",
+      "createdAt": "2026-12-07T13:15:27.8487442Z",
+      "updatedAt": "2026-12-07T13:15:27.8487442Z"
+    },
+    {
+      "id": 8,
+      "type": "event",
+      "title": "Large Boxes: Everything You Love and More",
+      "summary": "Guaranteed 250 gold in every Box, with a chance for extra gold, Tier VIII–X Premium vehicles, stunning 3D styles, 3D attachments, and more! Read more Discuss",
+      "rewards": [],
+      "startsAt": "2026-12-04T06:00:00Z",
+      "endsAt": "2027-01-11T06:00:00Z",
+      "realms": [
+        "eu"
+      ],
+      "sourceUrl": "https://worldoftanks.eu/en/news/general-news/holiday-ops-2027-large-boxes/",
+      "sourceName": "World of Tanks EU",
+      "status": "confirmed",
+      "confidence": "official",
+      "externalKey": "wot-eu-rss:https://worldoftanks.eu/en/news/general-news/holiday-ops-2027-large-boxes/",
+      "createdAt": "2026-12-07T13:15:27.8512708Z",
+      "updatedAt": "2026-12-07T13:15:27.8512708Z"
+    },
+    {
+      "id": 9,
+      "type": "market",
+      "title": "A Flurry of Offers: Four Festive Favorites for Week 1!",
+      "summary": "Treat your Garage to the Object 252U, XM66F, Centurion Mk. 5/1 RAAC, or T92! Explore offers for gold, with bundles full of festive extras. Read more Discuss",
+      "rewards": [],
+      "startsAt": "2026-12-04T06:00:00Z",
+      "endsAt": "2027-01-11T06:00:00Z",
+      "realms": [
+        "eu"
+      ],
+      "sourceUrl": "https://worldoftanks.eu/en/news/specials/december-offers-2026-week-1/",
+      "sourceName": "World of Tanks EU",
+      "status": "confirmed",
+      "confidence": "official",
+      "externalKey": "wot-eu-rss:https://worldoftanks.eu/en/news/specials/december-offers-2026-week-1/",
+      "createdAt": "2026-12-07T13:15:27.8534572Z",
+      "updatedAt": "2026-12-07T13:15:27.8534572Z"
+    },
+    {
+      "id": 10,
+      "type": "event",
+      "title": "Well-Deserved Reward 2026: A Free Branch and a New Vehicle Are Waiting!",
+      "summary": "Every Commander gets a free Tier VI–X Tech Tree branch! Players with 4+ years of service also get the new Jg.Pz. 7 Pfanne, plus annual rewards and Tokens. Claim yours! Read more Discuss",
+      "rewards": [],
+      "startsAt": "2009-09-01T06:00:00Z",
+      "endsAt": "2010-01-29T06:00:00Z",
+      "realms": [
+        "eu"
+      ],
+      "sourceUrl": "https://worldoftanks.eu/en/news/general-news/well-deserved-reward-2026/",
+      "sourceName": "World of Tanks EU",
+      "status": "confirmed",
+      "confidence": "official",
+      "externalKey": "wot-eu-rss:https://worldoftanks.eu/en/news/general-news/well-deserved-reward-2026/",
+      "createdAt": "2026-12-07T13:15:27.8561537Z",
+      "updatedAt": "2026-12-07T13:15:27.8561537Z"
+    },
+    {
+      "id": 11,
+      "type": "drop",
+      "subtype": "twitch_drops",
+      "title": "Tankmas #1",
+      "summary": "Watch 180 min on Drops-enabled World of Tanks EU streams. 1 Consumables Bundle 5 Large Repair Kits, 5 Large First Aid Kits, and 5 Automatic Fire Extinguishers 1 T-127 Tier III Premium Soviet light tank 1 CS-52 C Tier VIII Premium Polish medium tank",
+      "rewards": [
+        {
+          "label": "180m watch time"
+        }
+      ],
+      "startsAt": "2026-12-02T13:00:00Z",
+      "endsAt": "2026-12-03T13:00:00Z",
+      "realms": [
+        "eu"
+      ],
+      "sourceUrl": "https://worldoftanks.eu/en/news/general-news/wot-monthly-december-2026/#tankmas",
+      "sourceName": "World of Tanks EU",
+      "status": "confirmed",
+      "confidence": "official",
+      "externalKey": "wot-eu-daily:tankmas:1796216400",
+      "createdAt": "2026-12-07T13:15:27.8582842Z",
+      "updatedAt": "2026-12-07T13:15:27.8582842Z"
+    },
+    {
+      "id": 12,
+      "type": "drop",
+      "subtype": "twitch_drops",
+      "title": "Tankmas #2",
+      "summary": "Watch 180 min on Drops-enabled World of Tanks EU streams. 1 Universal Booklet Provides each crew member with 20,000 XP. Consumed on use. 1 Tetrarch Tier II Premium Soviet light tank 1 ISU-122-2 Tier VIII Premium Soviet tank destroyer",
+      "rewards": [
+        {
+          "label": "180m watch time"
+        }
+      ],
+      "startsAt": "2026-12-03T13:00:00Z",
+      "endsAt": "2026-12-04T11:00:00Z",
+      "realms": [
+        "eu"
+      ],
+      "sourceUrl": "https://worldoftanks.eu/en/news/general-news/wot-monthly-december-2026/#tankmas",
+      "sourceName": "World of Tanks EU",
+      "status": "confirmed",
+      "confidence": "official",
+      "externalKey": "wot-eu-daily:tankmas:1796302800",
+      "createdAt": "2026-12-07T13:15:27.8609108Z",
+      "updatedAt": "2026-12-07T13:15:27.8609108Z"
+    },
+    {
+      "id": 13,
+      "type": "drop",
+      "subtype": "twitch_drops",
+      "title": "Tankmas #3",
+      "summary": "Watch 180 min on Drops-enabled World of Tanks EU streams. 1 1 day of World of Tanks Premium Account Provides +50% to Combat XP, Crew XP, and credit earnings, plus other bonuses. 1 T2 Light Tank Tier II Premium American light tank 1 Progetto M35 mod. 46 Tier VIII Premium Italian...",
+      "rewards": [
+        {
+          "label": "180m watch time"
+        }
+      ],
+      "startsAt": "2026-12-04T11:00:00Z",
+      "endsAt": "2026-12-05T11:00:00Z",
+      "realms": [
+        "eu"
+      ],
+      "sourceUrl": "https://worldoftanks.eu/en/news/general-news/wot-monthly-december-2026/#tankmas",
+      "sourceName": "World of Tanks EU",
+      "status": "confirmed",
+      "confidence": "official",
+      "externalKey": "wot-eu-daily:tankmas:1796382000",
+      "createdAt": "2026-12-07T13:15:27.8639245Z",
+      "updatedAt": "2026-12-07T13:15:27.8639245Z"
+    },
+    {
+      "id": 14,
+      "type": "drop",
+      "subtype": "twitch_drops",
+      "title": "Tankmas #4",
+      "summary": "Watch 180 min on Drops-enabled World of Tanks EU streams. 1 Retraining Order Retraining Order allows you to reset all skills and perks of any chosen crew member free of charge. 1 AC 1 Sentinel Tier IV Premium British medium tank 1 Type 5 Ka-Ri Tier VIII Premium Japanese tank de...",
+      "rewards": [
+        {
+          "label": "180m watch time"
+        }
+      ],
+      "startsAt": "2026-12-05T11:00:00Z",
+      "endsAt": "2026-12-06T11:00:00Z",
+      "realms": [
+        "eu"
+      ],
+      "sourceUrl": "https://worldoftanks.eu/en/news/general-news/wot-monthly-december-2026/#tankmas",
+      "sourceName": "World of Tanks EU",
+      "status": "confirmed",
+      "confidence": "official",
+      "externalKey": "wot-eu-daily:tankmas:1796468400",
+      "createdAt": "2026-12-07T13:15:27.8659267Z",
+      "updatedAt": "2026-12-07T13:15:27.8659267Z"
+    },
+    {
+      "id": 15,
+      "type": "drop",
+      "subtype": "twitch_drops",
+      "title": "Tankmas #5",
+      "summary": "Watch 180 min on Drops-enabled World of Tanks EU streams. 1 Booster Bundle 3 Personal Reserves: +50% to Combat XP for 1 h (expires in 7 days) and 3 Personal Reserves: +200% to Free and Crew XP for 1 h (expires in 7 days) 1 Pz.Kpfw. S35 739 (f) Tier III Premium German medium tan...",
+      "rewards": [
+        {
+          "label": "180m watch time"
+        }
+      ],
+      "startsAt": "2026-12-06T11:00:00Z",
+      "endsAt": "2026-12-07T13:00:00Z",
+      "realms": [
+        "eu"
+      ],
+      "sourceUrl": "https://worldoftanks.eu/en/news/general-news/wot-monthly-december-2026/#tankmas",
+      "sourceName": "World of Tanks EU",
+      "status": "confirmed",
+      "confidence": "official",
+      "externalKey": "wot-eu-daily:tankmas:1796554800",
+      "createdAt": "2026-12-07T13:15:27.868454Z",
+      "updatedAt": "2026-12-07T13:15:27.868454Z"
+    },
+    {
+      "id": 16,
+      "type": "drop",
+      "subtype": "twitch_drops",
+      "title": "Tankmas #6",
+      "summary": "Watch 180 min on Drops-enabled World of Tanks EU streams. 1 Consumables Bundle 5 Large Repair Kits, 5 Large First Aid Kits, and 5 Automatic Fire Extinguishers 1 Vickers 6 ton Tier II Premium Chinese light tank 1 Kanonenjagdpanzer 2 Tier VIII Premium German tank destroyer",
+      "rewards": [
+        {
+          "label": "180m watch time"
+        }
+      ],
+      "startsAt": "2026-12-07T13:00:00Z",
+      "endsAt": "2026-12-08T13:00:00Z",
+      "realms": [
+        "eu"
+      ],
+      "sourceUrl": "https://worldoftanks.eu/en/news/general-news/wot-monthly-december-2026/#tankmas",
+      "sourceName": "World of Tanks EU",
+      "status": "confirmed",
+      "confidence": "official",
+      "externalKey": "wot-eu-daily:tankmas:1796648400",
+      "createdAt": "2026-12-07T13:15:27.8719634Z",
+      "updatedAt": "2026-12-07T13:15:27.8719634Z"
+    },
+    {
+      "id": 17,
+      "type": "drop",
+      "subtype": "twitch_drops",
+      "title": "Tankmas #7",
+      "summary": "Watch 180 min on Drops-enabled World of Tanks EU streams. 3 Demounting Kit Demounts one item of standard equipment or Bounty Equipment. 1 LTP Tier III Premium Soviet light tank 1 SZDV Vz. 50 Tier VIII Premium Czechoslovak tank destroyer",
+      "rewards": [
+        {
+          "label": "180m watch time"
+        }
+      ],
+      "startsAt": "2026-12-08T13:00:00Z",
+      "endsAt": "2026-12-09T13:00:00Z",
+      "realms": [
+        "eu"
+      ],
+      "sourceUrl": "https://worldoftanks.eu/en/news/general-news/wot-monthly-december-2026/#tankmas",
+      "sourceName": "World of Tanks EU",
+      "status": "confirmed",
+      "confidence": "official",
+      "externalKey": "wot-eu-daily:tankmas:1796734800",
+      "createdAt": "2026-12-07T13:15:27.8729755Z",
+      "updatedAt": "2026-12-07T13:15:27.8729755Z"
+    },
+    {
+      "id": 18,
+      "type": "drop",
+      "subtype": "twitch_drops",
+      "title": "Tankmas #8",
+      "summary": "Watch 180 min on Drops-enabled World of Tanks EU streams. 1 Booster Bundle 3 Personal Reserves: +50% to Combat XP for 1 h (expires in 7 days) and 3 Personal Reserves: +200% to Free and Crew XP for 1 h (expires in 7 days) 1 A7E3 Tier III Premium British light tank 1 Leichter Kpz...",
+      "rewards": [
+        {
+          "label": "180m watch time"
+        }
+      ],
+      "startsAt": "2026-12-09T13:00:00Z",
+      "endsAt": "2026-12-10T13:00:00Z",
+      "realms": [
+        "eu"
+      ],
+      "sourceUrl": "https://worldoftanks.eu/en/news/general-news/wot-monthly-december-2026/#tankmas",
+      "sourceName": "World of Tanks EU",
+      "status": "confirmed",
+      "confidence": "official",
+      "externalKey": "wot-eu-daily:tankmas:1796821200",
+      "createdAt": "2026-12-07T13:15:27.8781946Z",
+      "updatedAt": "2026-12-07T13:15:27.8781946Z"
+    },
+    {
+      "id": 19,
+      "type": "drop",
+      "subtype": "twitch_drops",
+      "title": "Tankmas #9",
+      "summary": "Watch 180 min on Drops-enabled World of Tanks EU streams. 1 Consumables Bundle 5 Large Repair Kits, 5 Large First Aid Kits, and 5 Automatic Fire Extinguishers 1 M3A3 Stuart Tier III Premium American light tank 1 Gonsalo Tier VIII Premium British heavy tank",
+      "rewards": [
+        {
+          "label": "180m watch time"
+        }
+      ],
+      "startsAt": "2026-12-10T13:00:00Z",
+      "endsAt": "2026-12-11T16:00:00Z",
+      "realms": [
+        "eu"
+      ],
+      "sourceUrl": "https://worldoftanks.eu/en/news/general-news/wot-monthly-december-2026/#tankmas",
+      "sourceName": "World of Tanks EU",
+      "status": "confirmed",
+      "confidence": "official",
+      "externalKey": "wot-eu-daily:tankmas:1796907600",
+      "createdAt": "2026-12-07T13:15:27.8824223Z",
+      "updatedAt": "2026-12-07T13:15:27.8824223Z"
+    },
+    {
+      "id": 20,
+      "type": "drop",
+      "subtype": "twitch_drops",
+      "title": "Tankmas #10",
+      "summary": "Watch 90 min on Drops-enabled World of Tanks EU streams. 1 1 day of World of Tanks Premium Account Provides +50% to Combat XP, Crew XP, and credit earnings, plus other bonuses. 1 T-28E with F-30 Tier IV Premium Soviet medium tank 1 Terrifiant Tier IX Premium French heavy tank...",
+      "rewards": [
+        {
+          "label": "90m watch time"
+        }
+      ],
+      "startsAt": "2026-12-11T16:00:00Z",
+      "endsAt": "2026-12-12T15:00:00Z",
+      "realms": [
+        "eu"
+      ],
+      "sourceUrl": "https://worldoftanks.eu/en/news/general-news/wot-monthly-december-2026/#tankmas",
+      "sourceName": "World of Tanks EU",
+      "status": "confirmed",
+      "confidence": "official",
+      "externalKey": "wot-eu-daily:tankmas:1797004800",
+      "createdAt": "2026-12-07T13:15:27.8841387Z",
+      "updatedAt": "2026-12-07T13:15:27.8841387Z"
+    },
+    {
+      "id": 21,
+      "type": "drop",
+      "subtype": "twitch_drops",
+      "title": "Tankmas #11",
+      "summary": "Watch 180 min on Drops-enabled World of Tanks EU streams. 1 Booster Bundle 3 Personal Reserves: +50% to Combat XP for 1 h (expires in 7 days) and 3 Personal Reserves: +200% to Free and Crew XP for 1 h (expires in 7 days) 1 Großtraktor - Krupp Tier III Premium German medium tan...",
+      "rewards": [
+        {
+          "label": "180m watch time"
+        }
+      ],
+      "startsAt": "2026-12-12T15:00:00Z",
+      "endsAt": "2026-12-13T15:00:00Z",
+      "realms": [
+        "eu"
+      ],
+      "sourceUrl": "https://worldoftanks.eu/en/news/general-news/wot-monthly-december-2026/#tankmas",
+      "sourceName": "World of Tanks EU",
+      "status": "confirmed",
+      "confidence": "official",
+      "externalKey": "wot-eu-daily:tankmas:1797087600",
+      "createdAt": "2026-12-07T13:15:27.8879582Z",
+      "updatedAt": "2026-12-07T13:15:27.8879582Z"
+    },
+    {
+      "id": 22,
+      "type": "drop",
+      "subtype": "twitch_drops",
+      "title": "Tankmas #12",
+      "summary": "Watch 180 min on Drops-enabled World of Tanks EU streams. 1 Consumables Bundle 5 Large Repair Kits, 5 Large First Aid Kits, and 5 Automatic Fire Extinguishers 1 IT-3 Tier IV Premium Soviet medium tank 1 SU-122V Tier IX Premium Soviet tank destroyer 240 min   1 1 day of World o...",
+      "rewards": [
+        {
+          "label": "180m watch time"
+        }
+      ],
+      "startsAt": "2026-12-13T15:00:00Z",
+      "endsAt": "2026-12-14T15:00:00Z",
+      "realms": [
+        "eu"
+      ],
+      "sourceUrl": "https://worldoftanks.eu/en/news/general-news/wot-monthly-december-2026/#tankmas",
+      "sourceName": "World of Tanks EU",
+      "status": "confirmed",
+      "confidence": "official",
+      "externalKey": "wot-eu-daily:tankmas:1797174000",
+      "createdAt": "2026-12-07T13:15:27.8909686Z",
+      "updatedAt": "2026-12-07T13:15:27.8909686Z"
+    },
+    {
+      "id": 23,
       "type": "drop",
       "subtype": "twitch_drops",
       "title": "Festive Token Store #1",
-      "summary": "Official World of Tanks EU Twitch Drops campaign from Festive Token Store: Unwrap Rewards With Twitch Drops.",
+      "summary": "Watch any Drops-enabled World of Tanks EU stream to earn: 180m: 5 Festive Tokens · 240m: 5 directives: Steady Hand.",
       "rewards": [
         {
-          "label": "Twitch Drops"
+          "label": "180m: 5 Festive Tokens"
+        },
+        {
+          "label": "240m: 5 directives: Steady Hand"
         }
       ],
       "startsAt": "2026-11-30T16:00:00Z",
@@ -187,18 +554,21 @@
       "status": "confirmed",
       "confidence": "official",
       "externalKey": "wot-eu:festive token store #1:1796054400",
-      "createdAt": "2026-12-07T11:10:13.3337316Z",
-      "updatedAt": "2026-12-07T11:10:13.3337316Z"
+      "createdAt": "2026-12-07T13:15:27.8921319Z",
+      "updatedAt": "2026-12-07T13:15:27.8921319Z"
     },
     {
-      "id": 8,
+      "id": 24,
       "type": "drop",
       "subtype": "twitch_drops",
       "title": "Festive Token Store #2",
-      "summary": "Official World of Tanks EU Twitch Drops campaign from Festive Token Store: Unwrap Rewards With Twitch Drops.",
+      "summary": "Watch any Drops-enabled World of Tanks EU stream to earn: 180m: 5 Festive Tokens · 240m: 5 directives: Shell Organizer.",
       "rewards": [
         {
-          "label": "Twitch Drops"
+          "label": "180m: 5 Festive Tokens"
+        },
+        {
+          "label": "240m: 5 directives: Shell Organizer"
         }
       ],
       "startsAt": "2026-12-02T16:00:00Z",
@@ -211,18 +581,21 @@
       "status": "confirmed",
       "confidence": "official",
       "externalKey": "wot-eu:festive token store #2:1796227200",
-      "createdAt": "2026-12-07T11:10:13.3352502Z",
-      "updatedAt": "2026-12-07T11:10:13.3352502Z"
+      "createdAt": "2026-12-07T13:15:27.8955532Z",
+      "updatedAt": "2026-12-07T13:15:27.8955532Z"
     },
     {
-      "id": 9,
+      "id": 25,
       "type": "drop",
       "subtype": "twitch_drops",
       "title": "Festive Token Store #3",
-      "summary": "Official World of Tanks EU Twitch Drops campaign from Festive Token Store: Unwrap Rewards With Twitch Drops.",
+      "summary": "Watch any Drops-enabled World of Tanks EU stream to earn: 180m: 10 Festive Tokens · 240m: 5 directives: Experienced Firefighter.",
       "rewards": [
         {
-          "label": "Twitch Drops"
+          "label": "180m: 10 Festive Tokens"
+        },
+        {
+          "label": "240m: 5 directives: Experienced Firefighter"
         }
       ],
       "startsAt": "2026-12-04T16:00:00Z",
@@ -235,18 +608,21 @@
       "status": "confirmed",
       "confidence": "official",
       "externalKey": "wot-eu:festive token store #3:1796400000",
-      "createdAt": "2026-12-07T11:10:13.3372682Z",
-      "updatedAt": "2026-12-07T11:10:13.3372682Z"
+      "createdAt": "2026-12-07T13:15:27.8978951Z",
+      "updatedAt": "2026-12-07T13:15:27.8978951Z"
     },
     {
-      "id": 10,
+      "id": 26,
       "type": "drop",
       "subtype": "twitch_drops",
       "title": "Festive Token Store #4",
-      "summary": "Official World of Tanks EU Twitch Drops campaign from Festive Token Store: Unwrap Rewards With Twitch Drops.",
+      "summary": "Watch any Drops-enabled World of Tanks EU stream to earn: 180m: 5 Festive Tokens · 240m: 5 directives: Steady Hand.",
       "rewards": [
         {
-          "label": "Twitch Drops"
+          "label": "180m: 5 Festive Tokens"
+        },
+        {
+          "label": "240m: 5 directives: Steady Hand"
         }
       ],
       "startsAt": "2026-12-07T16:00:00Z",
@@ -259,18 +635,21 @@
       "status": "confirmed",
       "confidence": "official",
       "externalKey": "wot-eu:festive token store #4:1796659200",
-      "createdAt": "2026-12-07T11:10:13.3397804Z",
-      "updatedAt": "2026-12-07T11:10:13.3397804Z"
+      "createdAt": "2026-12-07T13:15:27.8994459Z",
+      "updatedAt": "2026-12-07T13:15:27.8994459Z"
     },
     {
-      "id": 11,
+      "id": 27,
       "type": "drop",
       "subtype": "twitch_drops",
       "title": "Festive Token Store #5",
-      "summary": "Official World of Tanks EU Twitch Drops campaign from Festive Token Store: Unwrap Rewards With Twitch Drops.",
+      "summary": "Watch any Drops-enabled World of Tanks EU stream to earn: 180m: 5 Festive Tokens · 240m: 5 directives: Shell Organizer.",
       "rewards": [
         {
-          "label": "Twitch Drops"
+          "label": "180m: 5 Festive Tokens"
+        },
+        {
+          "label": "240m: 5 directives: Shell Organizer"
         }
       ],
       "startsAt": "2026-12-09T16:00:00Z",
@@ -283,18 +662,21 @@
       "status": "confirmed",
       "confidence": "official",
       "externalKey": "wot-eu:festive token store #5:1796832000",
-      "createdAt": "2026-12-07T11:10:13.3444729Z",
-      "updatedAt": "2026-12-07T11:10:13.3444729Z"
+      "createdAt": "2026-12-07T13:15:27.903408Z",
+      "updatedAt": "2026-12-07T13:15:27.903408Z"
     },
     {
-      "id": 12,
+      "id": 28,
       "type": "drop",
       "subtype": "twitch_drops",
       "title": "Festive Token Store #6",
-      "summary": "Official World of Tanks EU Twitch Drops campaign from Festive Token Store: Unwrap Rewards With Twitch Drops.",
+      "summary": "Watch any Drops-enabled World of Tanks EU stream to earn: 180m: 10 Festive Tokens · 240m: 5 directives: Experienced Firefighter.",
       "rewards": [
         {
-          "label": "Twitch Drops"
+          "label": "180m: 10 Festive Tokens"
+        },
+        {
+          "label": "240m: 5 directives: Experienced Firefighter"
         }
       ],
       "startsAt": "2026-12-11T16:00:00Z",
@@ -307,18 +689,21 @@
       "status": "confirmed",
       "confidence": "official",
       "externalKey": "wot-eu:festive token store #6:1797004800",
-      "createdAt": "2026-12-07T11:10:13.3464897Z",
-      "updatedAt": "2026-12-07T11:10:13.3464897Z"
+      "createdAt": "2026-12-07T13:15:27.9059814Z",
+      "updatedAt": "2026-12-07T13:15:27.9059814Z"
     },
     {
-      "id": 13,
+      "id": 29,
       "type": "drop",
       "subtype": "twitch_drops",
       "title": "Festive Token Store #7",
-      "summary": "Official World of Tanks EU Twitch Drops campaign from Festive Token Store: Unwrap Rewards With Twitch Drops.",
+      "summary": "Watch any Drops-enabled World of Tanks EU stream to earn: 180m: 5 Festive Tokens · 240m: 5 directives: Steady Hand.",
       "rewards": [
         {
-          "label": "Twitch Drops"
+          "label": "180m: 5 Festive Tokens"
+        },
+        {
+          "label": "240m: 5 directives: Steady Hand"
         }
       ],
       "startsAt": "2026-12-14T16:00:00Z",
@@ -331,18 +716,21 @@
       "status": "confirmed",
       "confidence": "official",
       "externalKey": "wot-eu:festive token store #7:1797264000",
-      "createdAt": "2026-12-07T11:10:13.3510477Z",
-      "updatedAt": "2026-12-07T11:10:13.3510477Z"
+      "createdAt": "2026-12-07T13:15:27.9087011Z",
+      "updatedAt": "2026-12-07T13:15:27.9087011Z"
     },
     {
-      "id": 14,
+      "id": 30,
       "type": "drop",
       "subtype": "twitch_drops",
       "title": "Festive Token Store #8",
-      "summary": "Official World of Tanks EU Twitch Drops campaign from Festive Token Store: Unwrap Rewards With Twitch Drops.",
+      "summary": "Watch any Drops-enabled World of Tanks EU stream to earn: 180m: 5 Festive Tokens · 240m: 5 directives: Shell Organizer.",
       "rewards": [
         {
-          "label": "Twitch Drops"
+          "label": "180m: 5 Festive Tokens"
+        },
+        {
+          "label": "240m: 5 directives: Shell Organizer"
         }
       ],
       "startsAt": "2026-12-16T16:00:00Z",
@@ -355,18 +743,21 @@
       "status": "confirmed",
       "confidence": "official",
       "externalKey": "wot-eu:festive token store #8:1797436800",
-      "createdAt": "2026-12-07T11:10:13.3530684Z",
-      "updatedAt": "2026-12-07T11:10:13.3530684Z"
+      "createdAt": "2026-12-07T13:15:27.9109886Z",
+      "updatedAt": "2026-12-07T13:15:27.9109886Z"
     },
     {
-      "id": 15,
+      "id": 31,
       "type": "drop",
       "subtype": "twitch_drops",
       "title": "Festive Token Store #9",
-      "summary": "Official World of Tanks EU Twitch Drops campaign from Festive Token Store: Unwrap Rewards With Twitch Drops.",
+      "summary": "Watch any Drops-enabled World of Tanks EU stream to earn: 180m: 10 Festive Tokens · 240m: 5 directives: Experienced Firefighter.",
       "rewards": [
         {
-          "label": "Twitch Drops"
+          "label": "180m: 10 Festive Tokens"
+        },
+        {
+          "label": "240m: 5 directives: Experienced Firefighter"
         }
       ],
       "startsAt": "2026-12-18T16:00:00Z",
@@ -379,18 +770,21 @@
       "status": "confirmed",
       "confidence": "official",
       "externalKey": "wot-eu:festive token store #9:1797609600",
-      "createdAt": "2026-12-07T11:10:13.3566187Z",
-      "updatedAt": "2026-12-07T11:10:13.3566187Z"
+      "createdAt": "2026-12-07T13:15:27.915318Z",
+      "updatedAt": "2026-12-07T13:15:27.915318Z"
     },
     {
-      "id": 16,
+      "id": 32,
       "type": "drop",
       "subtype": "twitch_drops",
       "title": "Festive Token Store #10",
-      "summary": "Official World of Tanks EU Twitch Drops campaign from Festive Token Store: Unwrap Rewards With Twitch Drops.",
+      "summary": "Watch any Drops-enabled World of Tanks EU stream to earn: 180m: 5 Festive Tokens · 240m: 5 directives: Steady Hand.",
       "rewards": [
         {
-          "label": "Twitch Drops"
+          "label": "180m: 5 Festive Tokens"
+        },
+        {
+          "label": "240m: 5 directives: Steady Hand"
         }
       ],
       "startsAt": "2026-12-21T16:00:00Z",
@@ -403,18 +797,24 @@
       "status": "confirmed",
       "confidence": "official",
       "externalKey": "wot-eu:festive token store #10:1797868800",
-      "createdAt": "2026-12-07T11:10:13.358644Z",
-      "updatedAt": "2026-12-07T11:10:13.358644Z"
+      "createdAt": "2026-12-07T13:15:27.9186176Z",
+      "updatedAt": "2026-12-07T13:15:27.9186176Z"
     },
     {
-      "id": 17,
+      "id": 33,
       "type": "drop",
       "subtype": "twitch_drops",
       "title": "Festive Token Store #11",
-      "summary": "Official World of Tanks EU Twitch Drops campaign from Festive Token Store: Unwrap Rewards With Twitch Drops.",
+      "summary": "Watch any Drops-enabled World of Tanks EU stream to earn: 180m: 5 Festive Tokens · 240m: 5 directives: Shell Organizer Additional · 360m: 10 Festive Tokens.",
       "rewards": [
         {
-          "label": "Twitch Drops"
+          "label": "180m: 5 Festive Tokens"
+        },
+        {
+          "label": "240m: 5 directives: Shell Organizer Additional"
+        },
+        {
+          "label": "360m: 10 Festive Tokens"
         }
       ],
       "startsAt": "2026-12-23T16:00:00Z",
@@ -427,18 +827,21 @@
       "status": "confirmed",
       "confidence": "official",
       "externalKey": "wot-eu:festive token store #11:1798041600",
-      "createdAt": "2026-12-07T11:10:13.3631603Z",
-      "updatedAt": "2026-12-07T11:10:13.3631603Z"
+      "createdAt": "2026-12-07T13:15:27.9222019Z",
+      "updatedAt": "2026-12-07T13:15:27.9222019Z"
     },
     {
-      "id": 18,
+      "id": 34,
       "type": "drop",
       "subtype": "twitch_drops",
       "title": "Festive Token Store #12",
-      "summary": "Official World of Tanks EU Twitch Drops campaign from Festive Token Store: Unwrap Rewards With Twitch Drops.",
+      "summary": "Watch any Drops-enabled World of Tanks EU stream to earn: 180m: 5 Festive Tokens · 240m: 5 directives: Experienced Firefighter.",
       "rewards": [
         {
-          "label": "Twitch Drops"
+          "label": "180m: 5 Festive Tokens"
+        },
+        {
+          "label": "240m: 5 directives: Experienced Firefighter"
         }
       ],
       "startsAt": "2026-12-28T16:00:00Z",
@@ -451,18 +854,24 @@
       "status": "confirmed",
       "confidence": "official",
       "externalKey": "wot-eu:festive token store #12:1798473600",
-      "createdAt": "2026-12-07T11:10:13.3662679Z",
-      "updatedAt": "2026-12-07T11:10:13.3662679Z"
+      "createdAt": "2026-12-07T13:15:27.9246212Z",
+      "updatedAt": "2026-12-07T13:15:27.9246212Z"
     },
     {
-      "id": 19,
+      "id": 35,
       "type": "drop",
       "subtype": "twitch_drops",
       "title": "Festive Token Store #13",
-      "summary": "Official World of Tanks EU Twitch Drops campaign from Festive Token Store: Unwrap Rewards With Twitch Drops.",
+      "summary": "Watch any Drops-enabled World of Tanks EU stream to earn: 180m: 5 Festive Tokens · 240m: 5 directives: Steady Hand Additional · 360m: 10 Festive Tokens.",
       "rewards": [
         {
-          "label": "Twitch Drops"
+          "label": "180m: 5 Festive Tokens"
+        },
+        {
+          "label": "240m: 5 directives: Steady Hand Additional"
+        },
+        {
+          "label": "360m: 10 Festive Tokens"
         }
       ],
       "startsAt": "2026-12-30T16:00:00Z",
@@ -475,18 +884,21 @@
       "status": "confirmed",
       "confidence": "official",
       "externalKey": "wot-eu:festive token store #13:1798646400",
-      "createdAt": "2026-12-07T11:10:13.3717015Z",
-      "updatedAt": "2026-12-07T11:10:13.3717015Z"
+      "createdAt": "2026-12-07T13:15:27.9274514Z",
+      "updatedAt": "2026-12-07T13:15:27.9274514Z"
     },
     {
-      "id": 20,
+      "id": 36,
       "type": "drop",
       "subtype": "twitch_drops",
       "title": "Festive Token Store #14",
-      "summary": "Official World of Tanks EU Twitch Drops campaign from Festive Token Store: Unwrap Rewards With Twitch Drops.",
+      "summary": "Watch any Drops-enabled World of Tanks EU stream to earn: 180m: 5 Festive Tokens · 240m: 5 directives: Shell Organizer.",
       "rewards": [
         {
-          "label": "Twitch Drops"
+          "label": "180m: 5 Festive Tokens"
+        },
+        {
+          "label": "240m: 5 directives: Shell Organizer"
         }
       ],
       "startsAt": "2027-01-04T16:00:00Z",
@@ -499,18 +911,21 @@
       "status": "confirmed",
       "confidence": "official",
       "externalKey": "wot-eu:festive token store #14:1799078400",
-      "createdAt": "2026-12-07T11:10:13.3732074Z",
-      "updatedAt": "2026-12-07T11:10:13.3732074Z"
+      "createdAt": "2026-12-07T13:15:27.931273Z",
+      "updatedAt": "2026-12-07T13:15:27.931273Z"
     },
     {
-      "id": 21,
+      "id": 37,
       "type": "drop",
       "subtype": "twitch_drops",
       "title": "Festive Token Store #15",
-      "summary": "Official World of Tanks EU Twitch Drops campaign from Festive Token Store: Unwrap Rewards With Twitch Drops.",
+      "summary": "Watch any Drops-enabled World of Tanks EU stream to earn: 180m: 5 Festive Tokens · 240m: 5 directives: Experienced Firefighter.",
       "rewards": [
         {
-          "label": "Twitch Drops"
+          "label": "180m: 5 Festive Tokens"
+        },
+        {
+          "label": "240m: 5 directives: Experienced Firefighter"
         }
       ],
       "startsAt": "2027-01-06T16:00:00Z",
@@ -523,18 +938,21 @@
       "status": "confirmed",
       "confidence": "official",
       "externalKey": "wot-eu:festive token store #15:1799251200",
-      "createdAt": "2026-12-07T11:10:13.376836Z",
-      "updatedAt": "2026-12-07T11:10:13.376836Z"
+      "createdAt": "2026-12-07T13:15:27.9346109Z",
+      "updatedAt": "2026-12-07T13:15:27.9346109Z"
     },
     {
-      "id": 22,
+      "id": 38,
       "type": "drop",
       "subtype": "twitch_drops",
       "title": "Festive Token Store #16",
-      "summary": "Official World of Tanks EU Twitch Drops campaign from Festive Token Store: Unwrap Rewards With Twitch Drops.",
+      "summary": "Watch any Drops-enabled World of Tanks EU stream to earn: 180m: 10 Festive Tokens · 240m: 5 directives: Steady Hand × /* Match the adjacent rich widgets' #111112 edges. */ #festive-token-store-calendar.overlay-gradient-top::before { height: 216px; bottom: auto; background: linear-gradient(180deg, #111112 0%, rgba(17, 17, 18, 0) 100%); } /* Keep the bottom fade within th.",
       "rewards": [
         {
-          "label": "Twitch Drops"
+          "label": "180m: 10 Festive Tokens"
+        },
+        {
+          "label": "240m: 5 directives: Steady Hand × /* Match the adjacent rich widgets' #111112 edges. */ #festive-token-store-calendar.overlay-gradient-top::before { height: 216px; bottom: auto; background: linear-gradient(180deg, #111112 0%, rgba(17, 17, 18, 0) 100%); } /* Keep the bottom fade within th"
         }
       ],
       "startsAt": "2027-01-08T16:00:00Z",
@@ -547,8 +965,118 @@
       "status": "confirmed",
       "confidence": "official",
       "externalKey": "wot-eu:festive token store #16:1799424000",
-      "createdAt": "2026-12-07T11:10:13.3792903Z",
-      "updatedAt": "2026-12-07T11:10:13.3792903Z"
+      "createdAt": "2026-12-07T13:15:27.9370738Z",
+      "updatedAt": "2026-12-07T13:15:27.9370738Z"
+    },
+    {
+      "id": 39,
+      "type": "event",
+      "title": "Advent Calendar 2026: A December Full of Surprises!",
+      "summary": "Open a new door each day in December for festive gifts, and collect additional rewards along the way! Read more Discuss",
+      "rewards": [],
+      "startsAt": "2026-12-01T06:00:00Z",
+      "endsAt": "2026-12-31T06:00:00Z",
+      "realms": [
+        "eu"
+      ],
+      "sourceUrl": "https://worldoftanks.eu/en/news/general-news/advent-calendar-2026/",
+      "sourceName": "World of Tanks EU",
+      "status": "confirmed",
+      "confidence": "official",
+      "externalKey": "wot-eu-rss:https://worldoftanks.eu/en/news/general-news/advent-calendar-2026/",
+      "createdAt": "2026-12-07T13:15:27.9393789Z",
+      "updatedAt": "2026-12-07T13:15:27.9393789Z"
+    },
+    {
+      "id": 40,
+      "type": "drop",
+      "subtype": "twitch_drops",
+      "title": "Big Black Friday Deals and Thanksgiving Specials #1",
+      "summary": "Watch 180 min on Drops-enabled World of Tanks EU streams. 1 Garage slot 5 Directive: Shell Organizer Grants or improves the Safe Stowage crew perk. 5 Directive: Steady Hand Grants or improves the Snap Shot crew perk. 180 min 5 Case of Cola Gives +10% to crew efficiency bo...",
+      "rewards": [
+        {
+          "label": "180m watch time"
+        }
+      ],
+      "startsAt": "2026-11-27T16:00:00Z",
+      "endsAt": "2026-11-27T22:00:00Z",
+      "realms": [
+        "eu"
+      ],
+      "sourceUrl": "https://worldoftanks.eu/en/news/specials/black-friday-sales-missions-drops-november-2026/",
+      "sourceName": "World of Tanks EU",
+      "status": "confirmed",
+      "confidence": "official",
+      "externalKey": "wot-eu-daily:big black friday deals and thanksgiving specials:1795795200",
+      "createdAt": "2026-12-07T13:15:27.9435832Z",
+      "updatedAt": "2026-12-07T13:15:27.9435832Z"
+    },
+    {
+      "id": 41,
+      "type": "drop",
+      "subtype": "twitch_drops",
+      "title": "Big Black Friday Deals and Thanksgiving Specials #2",
+      "summary": "Watch 180 min on Drops-enabled World of Tanks EU streams. 6 Inscription: \"Thanksgiving Day\" Customization element. 6 Decal: \"Festive Turkey\" Customization element. 1 2D style: \"Thanksgiving Day\" Customization element. 2026-11-27 16:00 –",
+      "rewards": [
+        {
+          "label": "180m watch time"
+        }
+      ],
+      "startsAt": "2026-11-27T22:00:00Z",
+      "endsAt": "2026-11-28T22:00:00Z",
+      "realms": [
+        "eu"
+      ],
+      "sourceUrl": "https://worldoftanks.eu/en/news/specials/black-friday-sales-missions-drops-november-2026/",
+      "sourceName": "World of Tanks EU",
+      "status": "confirmed",
+      "confidence": "official",
+      "externalKey": "wot-eu-daily:big black friday deals and thanksgiving specials:1795816800",
+      "createdAt": "2026-12-07T13:15:27.9471879Z",
+      "updatedAt": "2026-12-07T13:15:27.9471879Z"
+    },
+    {
+      "id": 42,
+      "type": "drop",
+      "subtype": "twitch_drops",
+      "title": "Big Black Friday Deals and Thanksgiving Specials #3",
+      "summary": "Watch 180 min on Drops-enabled World of Tanks EU streams. 3 Demounting Kit Demounts one item of standard equipment or Bounty Equipment. 5 Directive: Natural Cover Grants or improves the Concealment crew perk. 5 Directive: Experienced Firefighter Grants or improves the Firef...",
+      "rewards": [
+        {
+          "label": "180m watch time"
+        }
+      ],
+      "startsAt": "2026-11-30T16:00:00Z",
+      "endsAt": "2026-12-01T16:00:00Z",
+      "realms": [
+        "eu"
+      ],
+      "sourceUrl": "https://worldoftanks.eu/en/news/specials/black-friday-sales-missions-drops-november-2026/",
+      "sourceName": "World of Tanks EU",
+      "status": "confirmed",
+      "confidence": "official",
+      "externalKey": "wot-eu-daily:big black friday deals and thanksgiving specials:1796054400",
+      "createdAt": "2026-12-07T13:15:27.9502413Z",
+      "updatedAt": "2026-12-07T13:15:27.9502413Z"
+    },
+    {
+      "id": 43,
+      "type": "event",
+      "title": "Black Friday Merch Deals for Every Commander",
+      "summary": "Discover Black Friday deals on World of Tanks merch, from everyday essentials to tank models, with great savings to be found! Read more Discuss",
+      "rewards": [],
+      "startsAt": "2026-11-25T06:00:00Z",
+      "endsAt": "2026-11-30T06:00:00Z",
+      "realms": [
+        "eu"
+      ],
+      "sourceUrl": "https://worldoftanks.eu/en/news/merchandise/black-friday-merch-2026/",
+      "sourceName": "World of Tanks EU",
+      "status": "confirmed",
+      "confidence": "official",
+      "externalKey": "wot-eu-rss:https://worldoftanks.eu/en/news/merchandise/black-friday-merch-2026/",
+      "createdAt": "2026-12-07T13:15:27.9536484Z",
+      "updatedAt": "2026-12-07T13:15:27.9536484Z"
     }
   ]
 }
