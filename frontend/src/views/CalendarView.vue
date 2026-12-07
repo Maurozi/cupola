@@ -1,12 +1,29 @@
 <template>
   <main class="w-full px-4 sm:px-6 lg:px-8 py-3.5">
-    <div class="mb-3.5">
-      <h1 class="font-large-header text-lg sm:text-xl font-semibold text-white tracking-tight">
-        Events, sales and Twitch drops
-      </h1>
-      <p class="text-xs text-zinc-400 mt-0.5">
-        Upcoming World of Tanks events, Armory and Black Market windows, and Twitch drop campaigns in your local time.
-      </p>
+    <div class="mb-3.5 flex flex-wrap items-center justify-between gap-2">
+      <div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <h1
+            class="font-large-header text-lg sm:text-xl font-semibold tracking-tight"
+            :class="isHoliday ? 'text-slate-50' : 'text-white'"
+          >
+            {{ isHoliday ? 'Holiday Ops, Events & Twitch Drops' : 'Events, sales and Twitch drops' }}
+          </h1>
+          <span
+            v-if="isHoliday"
+            class="px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-amber-400/15 text-amber-300"
+          >
+            Advent Schedule
+          </span>
+        </div>
+        <p class="text-xs mt-0.5" :class="isHoliday ? 'text-slate-400' : 'text-zinc-400'">
+          {{
+            isHoliday
+              ? 'Upcoming World of Tanks events, Armory & Tankmass windows, and Twitch drop campaigns in your local time.'
+              : 'Upcoming World of Tanks events, Armory and Black Market windows, and Twitch drop campaigns in your local time.'
+          }}
+        </p>
+      </div>
     </div>
 
     <CalendarToolbar
@@ -88,6 +105,9 @@ import EntryDetailDrawer from '@/components/calendar/EntryDetailDrawer.vue'
 import MonthGrid from '@/components/calendar/MonthGrid.vue'
 import LoadingSpinner from '@/components/layout/LoadingSpinner.vue'
 import { persistCalendarType, useCalendar } from '@/composables/useCalendar'
+import { useTheme } from '@/composables/useTheme'
+
+const { isHoliday } = useTheme()
 
 const route = useRoute()
 const router = useRouter()

@@ -2,10 +2,30 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --holiday-bg: #0B111A;
+  --holiday-surface: #121C24;
+  --holiday-glass: rgba(15, 23, 42, 0.75);
+  --holiday-frost-border: rgba(186, 230, 253, 0.15);
+  --holiday-crimson: #DC2626;
+  --holiday-evergreen: #15803D;
+  --holiday-gold: #F59E0B;
+  --holiday-frost: #F8FAFC;
+}
+
 body {
   background-color: #0b0b0c;
   color: #ededef;
   font-family: 'Inter', sans-serif;
+}
+
+html.theme-holiday body {
+  background-color: var(--holiday-bg);
+  background-image:
+    radial-gradient(ellipse 80% 45% at 50% -10%, rgba(56, 189, 248, 0.08), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 85% 100%, rgba(245, 158, 11, 0.05), transparent 70%);
+  background-attachment: fixed;
+  color: var(--holiday-frost);
 }
 
 h1,
@@ -20,11 +40,20 @@ h3,
   background-color: rgba(17, 17, 19, 0.92);
   backdrop-filter: blur(8px);
   border-radius: 0.75rem;
-  transition: background-color 0.2s ease, transform 0.2s ease;
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
 .tank-card:hover {
   background-color: rgba(22, 22, 26, 0.96);
+}
+
+html.theme-holiday .tank-card {
+  background-color: rgba(18, 28, 36, 0.78);
+  backdrop-filter: blur(12px);
+}
+
+html.theme-holiday .tank-card:hover {
+  background-color: rgba(22, 35, 46, 0.9);
 }
 
 .tier-btn {
@@ -37,6 +66,24 @@ h3,
 
 .tier-row-dropzone.drag-over {
   background-color: #18181c;
+}
+
+html.theme-holiday .tier-row-dropzone.drag-over {
+  background-color: rgba(245, 158, 11, 0.1);
+  box-shadow: inset 0 0 0 2px rgba(251, 191, 36, 0.7);
+}
+
+@keyframes holiday-shimmer {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
+.holiday-premium-shimmer {
+  animation: holiday-shimmer 5.5s ease-in-out infinite;
 }
 
 .stat-spec-column-title {

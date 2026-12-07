@@ -1,4 +1,5 @@
 <template>
+  <SnowfallOverlay />
   <AppHeader />
   <router-view />
   <ToastNotification />
@@ -7,6 +8,7 @@
 <script setup>
 import { onMounted, watch } from 'vue'
 import AppHeader from '@/components/layout/AppHeader.vue'
+import SnowfallOverlay from '@/components/layout/SnowfallOverlay.vue'
 import ToastNotification from '@/components/layout/ToastNotification.vue'
 import { loadSavedGarageSession, useGarage } from '@/composables/useGarage'
 import { loadSavedAuthSession, useAuth } from '@/composables/useAuth'

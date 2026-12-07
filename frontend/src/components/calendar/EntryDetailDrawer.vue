@@ -7,7 +7,10 @@
     class="fixed inset-0 z-50 flex justify-end bg-black/60"
     @click.self="$emit('close')"
   >
-    <aside class="w-full max-w-md bg-[#111113] h-full overflow-y-auto p-6 flex flex-col gap-5">
+    <aside
+      class="w-full max-w-md h-full overflow-y-auto p-6 flex flex-col gap-5"
+      :class="isHoliday ? 'bg-[#0B111A]/95 backdrop-blur-xl' : 'bg-[#111113]'"
+    >
       <div class="flex items-start justify-between gap-3">
         <div class="flex items-center gap-2 flex-wrap">
           <span
@@ -17,7 +20,16 @@
             {{ typeStyle.label }}
           </span>
           <span
-            v-if="isTankmas"
+            v-if="isHoliday && (isTankmas || entry.type === 'twitch_drop')"
+            class="px-2 py-0.5 rounded text-[11px] font-semibold bg-amber-400/15 text-amber-300 inline-flex items-center gap-1"
+          >
+            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12v8a2 2 0 01-2 2H6a2 2 0 01-2-2v-8m16 0H4m16 0l-1.5-4.5A2 2 0 0016.6 6H7.4a2 2 0 00-1.9 1.5L4 12m8-6v16" />
+            </svg>
+            <span>{{ isTankmas ? 'Holiday Ops · Tankmass' : 'Holiday Drops' }}</span>
+          </span>
+          <span
+            v-else-if="isTankmas"
             class="px-2 py-0.5 rounded text-[11px] font-semibold bg-amber-400/20 text-amber-300"
           >
             Tankmass
@@ -39,7 +51,10 @@
         <p v-if="entry.summary" class="mt-2 text-sm text-zinc-200 leading-relaxed">{{ entry.summary }}</p>
       </div>
 
-      <div class="rounded-xl bg-[#141417] p-4 space-y-2.5 text-xs">
+      <div
+        class="rounded-xl p-4 space-y-2.5 text-xs"
+        :class="isHoliday ? 'bg-[#121C24]/90' : 'bg-[#141417]'"
+      >
         <div class="flex justify-between gap-4">
           <span class="text-zinc-400">Starts (local)</span>
           <span class="text-white font-medium tabular-nums">{{ formatLocalDateTime(entry.startsAt) }}</span>
@@ -66,7 +81,8 @@
             </router-link>
             <span
               v-else
-              class="px-2.5 py-1 rounded-lg text-xs font-medium bg-[#18181c] text-zinc-200"
+              class="px-2.5 py-1 rounded-lg text-xs font-medium"
+              :class="isHoliday ? 'bg-[#121C24] text-slate-200' : 'bg-[#18181c] text-zinc-200'"
             >
               {{ rw.label }}
             </span>
@@ -78,9 +94,24 @@
         <a
           :href="entryIcsUrl"
           download
-          class="w-full h-8 px-3 rounded-lg text-[11px] font-semibold bg-white hover:bg-zinc-200 text-[#0b0b0c] transition inline-flex items-center justify-center"
+          class="w-full px-3 rounded-lg transition inline-flex items-center justify-center gap-1.5"
+          :class="
+            isHoliday
+              ? 'h-9 text-xs font-semibold bg-gradient-to-r from-red-600 to-red-500 hover:from-red-500 hover:to-red-400 text-white shadow-[0_0_16px_rgba(220,38,38,0.35)]'
+              : 'h-8 text-[11px] font-semibold bg-white hover:bg-zinc-200 text-[#0b0b0c]'
+          "
         >
-          Add to calendar (.ics)
+          <svg
+            v-if="isHoliday"
+            class="w-3.5 h-3.5 text-amber-300"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+          <span>{{ isHoliday ? 'Add to Holiday Schedule (.ics)' : 'Add to calendar (.ics)' }}</span>
         </a>
 
         <a
@@ -88,7 +119,12 @@
           :href="entry.sourceUrl"
           target="_blank"
           rel="noopener noreferrer"
-          class="w-full h-8 px-3 rounded-lg text-[11px] font-medium bg-[#141417] hover:bg-[#1c1c21] text-zinc-200 transition inline-flex items-center justify-center gap-1.5"
+          class="w-full h-8 px-3 rounded-lg text-[11px] font-medium transition inline-flex items-center justify-center gap-1.5"
+          :class="
+            isHoliday
+              ? 'bg-[#121C24] hover:bg-slate-800/80 text-slate-200'
+              : 'bg-[#141417] hover:bg-[#1c1c21] text-zinc-200'
+          "
         >
           <span>View source ({{ entry.sourceName || 'Official link' }})</span>
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -104,6 +140,9 @@
 import { computed, onMounted, onUnmounted } from 'vue'
 import { useApi } from '@/composables/useApi'
 import { TYPE_STYLES, formatLocalDateTime } from '@/composables/useCalendar'
+import { useTheme } from '@/composables/useTheme'
+
+const { isHoliday } = useTheme()
 
 const props = defineProps({
   entry: { type: Object, default: null }

@@ -1,18 +1,29 @@
 <template>
-  <div class="rounded-xl bg-[#111113] overflow-hidden">
+  <div
+    class="rounded-xl overflow-hidden"
+    :class="
+      isHoliday
+        ? 'backdrop-blur-md bg-slate-900/75 shadow-[0_10px_30px_rgba(0,0,0,0.3)]'
+        : 'bg-[#111113]'
+    "
+  >
     <!-- Weekday header -->
-    <div class="grid grid-cols-7 bg-[#141417]">
+    <div
+      class="grid grid-cols-7"
+      :class="isHoliday ? 'bg-[#121C24]/95' : 'bg-[#141417]'"
+    >
       <div
         v-for="day in weekdayLabels"
         :key="day"
-        class="py-1.5 px-2 text-center text-[11px] font-semibold text-zinc-400"
+        class="py-1.5 px-2 text-center text-[11px] font-semibold"
+        :class="isHoliday ? 'text-slate-300' : 'text-zinc-400'"
       >
         {{ day }}
       </div>
     </div>
 
     <!-- 6 week rows -->
-    <div class="divide-y divide-[#18181c]">
+    <div class="divide-y" :class="isHoliday ? 'divide-sky-200/10' : 'divide-[#18181c]'">
       <div
         v-for="week in weeks"
         :key="week.key"
@@ -20,13 +31,26 @@
         :style="{ minHeight: `${weekMinHeight}px` }"
       >
         <!-- Background 7-column day cells -->
-        <div class="absolute inset-0 grid grid-cols-7 gap-px bg-[#18181c] pointer-events-none">
+        <div
+          class="absolute inset-0 grid grid-cols-7 gap-px pointer-events-none"
+          :class="isHoliday ? 'bg-sky-200/10' : 'bg-[#18181c]'"
+        >
           <div
             v-for="day in week.days"
             :key="day.key"
             :class="[
-              day.inCurrentMonth ? 'bg-[#111113]' : 'bg-[#0d0d0f]',
-              day.isToday ? 'bg-[#16161c] border-t-2 border-red-500' : ''
+              day.inCurrentMonth
+                ? isHoliday
+                  ? 'bg-[#121C24]/75'
+                  : 'bg-[#111113]'
+                : isHoliday
+                  ? 'bg-[#0B111A]/85'
+                  : 'bg-[#0d0d0f]',
+              day.isToday
+                ? isHoliday
+                  ? 'bg-amber-400/[0.06] border-t-2 border-amber-400'
+                  : 'bg-[#16161c] border-t-2 border-red-500'
+                : ''
             ]"
           />
         </div>
@@ -43,10 +67,16 @@
                 class="inline-flex items-center justify-center w-5 h-5 rounded-full text-[11px] font-semibold tabular-nums"
                 :class="
                   day.isToday
-                    ? 'bg-red-500 text-white'
+                    ? isHoliday
+                      ? 'bg-red-600 text-white shadow-[0_0_8px_rgba(220,38,38,0.5)]'
+                      : 'bg-red-500 text-white'
                     : day.inCurrentMonth
-                    ? 'text-zinc-200'
-                    : 'text-zinc-600'
+                      ? isHoliday
+                        ? 'text-slate-200'
+                        : 'text-zinc-200'
+                      : isHoliday
+                        ? 'text-slate-600'
+                        : 'text-zinc-600'
                 "
               >
                 {{ day.dayNumber }}
@@ -96,6 +126,9 @@
 <script setup>
 import { computed } from 'vue'
 import { formatLocalDateTime } from '@/composables/useCalendar'
+import { useTheme } from '@/composables/useTheme'
+
+const { isHoliday } = useTheme()
 
 const props = defineProps({
   currentMonth: { type: Date, required: true },
