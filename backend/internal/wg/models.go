@@ -56,8 +56,9 @@ type AccountTankItem struct {
 
 // TankStatItem is returned by /wot/tanks/stats/.
 type TankStatItem struct {
-	TankID int `json:"tank_id"`
-	All    struct {
+	TankID   int  `json:"tank_id"`
+	InGarage bool `json:"in_garage"`
+	All      struct {
 		Battles           int     `json:"battles"`
 		DamageDealt       int     `json:"damage_dealt"`
 		AvgDamageBlocked  float64 `json:"avg_damage_blocked"`

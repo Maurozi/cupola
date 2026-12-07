@@ -1,6 +1,7 @@
 import { computed, reactive, ref, watch } from 'vue'
 import { DEFAULT_WG_REALM, NATIONS, STORAGE_KEY, TIER_GRADES, TIER_META } from '@/constants/wot'
 import { useApi } from './useApi'
+import { useAuth } from './useAuth'
 import { useRatings } from './useRatings'
 import { useToast } from './useToast'
 
@@ -29,6 +30,7 @@ const DEFAULT_FILTERS = {
   nation: 'ALL',
   status: 'ALL',
   rating: 'ALL',
+  inGarageOnly: false,
   search: '',
   sort: 'rating_desc'
 }
@@ -44,6 +46,7 @@ function loadSavedFilters() {
       nation: typeof parsed.nation === 'string' ? parsed.nation : DEFAULT_FILTERS.nation,
       status: typeof parsed.status === 'string' ? parsed.status : DEFAULT_FILTERS.status,
       rating: typeof parsed.rating === 'string' ? parsed.rating : DEFAULT_FILTERS.rating,
+      inGarageOnly: typeof parsed.inGarageOnly === 'boolean' ? parsed.inGarageOnly : DEFAULT_FILTERS.inGarageOnly,
       search: typeof parsed.search === 'string' ? parsed.search : DEFAULT_FILTERS.search,
       sort: typeof parsed.sort === 'string' ? parsed.sort : DEFAULT_FILTERS.sort
     }
@@ -107,6 +110,7 @@ export function loadSavedGarageSession() {
 
 export function useGarage() {
   const api = useApi()
+  const { isAuthenticated, isInGarage } = useAuth()
   const { ratings, getTankGrade } = useRatings()
   const { showToast } = useToast()
 
@@ -118,6 +122,7 @@ export function useGarage() {
       if (filters.tier !== 'ALL' && String(tank.tier) !== String(filters.tier)) return false
       if (filters.nation !== 'ALL' && tank.nation !== filters.nation) return false
       if (filters.status !== 'ALL' && tank.category !== filters.status) return false
+      if (isAuthenticated.value && filters.inGarageOnly && !isInGarage(tank.id)) return false
 
       const grade = getTankGrade(tank.id)
       if (filters.rating === 'RATED' && !grade) return false
@@ -263,6 +268,7 @@ export function useGarage() {
     filters.nation = 'ALL'
     filters.status = 'ALL'
     filters.rating = 'ALL'
+    filters.inGarageOnly = false
     filters.search = ''
     filters.sort = 'rating_desc'
   }

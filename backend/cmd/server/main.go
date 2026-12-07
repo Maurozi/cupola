@@ -48,6 +48,7 @@ func main() {
 	mux.HandleFunc("GET /api/auth/login-url", api.GetAuthLoginURL)
 	mux.HandleFunc("POST /api/auth/logout", api.PostAuthLogout)
 	mux.HandleFunc("GET /api/auth/owned-tanks", api.GetAuthOwnedTanks)
+	mux.HandleFunc("GET /api/auth/garage-tanks", api.GetAuthGarageTanks)
 
 	mux.HandleFunc("GET /api/calendar/entries", calLimiter.Middleware(api.GetCalendarEntries))
 	mux.HandleFunc("GET /api/calendar/entries/{id}", calLimiter.Middleware(api.GetCalendarEntry))

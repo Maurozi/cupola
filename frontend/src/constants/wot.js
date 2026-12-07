@@ -7,44 +7,44 @@ export const TIER_META = {
   S: {
     word: 'Amazing',
     score: 6,
-    textClass: 'text-purple-400',
-    activeBtnClass: 'bg-purple-500 text-white',
-    rowBadgeClass: 'bg-purple-500/20 text-purple-300'
+    textClass: 'text-[#7f7fff]',
+    activeBtnClass: 'bg-[#7f7fff] text-[#0b0b0c]',
+    rowBadgeClass: 'bg-[#7f7fff]/20 text-[#7f7fff]'
   },
   A: {
     word: 'Great',
     score: 5,
-    textClass: 'text-emerald-400',
-    activeBtnClass: 'bg-emerald-500 text-white',
-    rowBadgeClass: 'bg-emerald-500/20 text-emerald-300'
+    textClass: 'text-[#7fffff]',
+    activeBtnClass: 'bg-[#7fffff] text-[#0b0b0c]',
+    rowBadgeClass: 'bg-[#7fffff]/20 text-[#7fffff]'
   },
   B: {
     word: 'Good',
     score: 4,
-    textClass: 'text-lime-400',
-    activeBtnClass: 'bg-lime-500 text-[#0b0b0c]',
-    rowBadgeClass: 'bg-lime-500/20 text-lime-300'
+    textClass: 'text-[#7fff7f]',
+    activeBtnClass: 'bg-[#7fff7f] text-[#0b0b0c]',
+    rowBadgeClass: 'bg-[#7fff7f]/20 text-[#7fff7f]'
   },
   C: {
     word: 'Average',
     score: 3,
-    textClass: 'text-amber-300',
-    activeBtnClass: 'bg-amber-400 text-[#0b0b0c]',
-    rowBadgeClass: 'bg-amber-400/20 text-amber-300'
+    textClass: 'text-[#ffff7f]',
+    activeBtnClass: 'bg-[#ffff7f] text-[#0b0b0c]',
+    rowBadgeClass: 'bg-[#ffff7f]/20 text-[#ffff7f]'
   },
   D: {
     word: 'Weak',
     score: 2,
-    textClass: 'text-orange-400',
-    activeBtnClass: 'bg-orange-500 text-white',
-    rowBadgeClass: 'bg-orange-500/20 text-orange-300'
+    textClass: 'text-[#ffbf7f]',
+    activeBtnClass: 'bg-[#ffbf7f] text-[#0b0b0c]',
+    rowBadgeClass: 'bg-[#ffbf7f]/20 text-[#ffbf7f]'
   },
   F: {
     word: 'Bad',
     score: 1,
-    textClass: 'text-red-400',
-    activeBtnClass: 'bg-red-500 text-white',
-    rowBadgeClass: 'bg-red-500/20 text-red-300'
+    textClass: 'text-[#ff7f7f]',
+    activeBtnClass: 'bg-[#ff7f7f] text-[#0b0b0c]',
+    rowBadgeClass: 'bg-[#ff7f7f]/20 text-[#ff7f7f]'
   },
   NONE: {
     word: 'Unranked',

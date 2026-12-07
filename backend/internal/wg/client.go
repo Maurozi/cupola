@@ -315,3 +315,34 @@ func (c *Client) FetchOwnedTankIDs(ctx context.Context, realm string, accountID 
 	}
 	return tankIDs, nil
 }
+
+// FetchGarageTankIDs returns the tank_ids currently in the player's garage via /wot/tanks/stats/ (requires access_token).
+func (c *Client) FetchGarageTankIDs(ctx context.Context, realm string, accountID int64, accessToken string) ([]int, error) {
+	if accountID <= 0 {
+		return nil, fmt.Errorf("account_id is required")
+	}
+	if strings.TrimSpace(accessToken) == "" {
+		return nil, fmt.Errorf("access_token is required")
+	}
+	q := url.Values{}
+	q.Set("account_id", strconv.FormatInt(accountID, 10))
+	q.Set("access_token", accessToken)
+	q.Set("in_garage", "1")
+	q.Set("fields", "tank_id,in_garage")
+
+	var env Envelope[map[string][]TankStatItem]
+	if err := c.getJSON(ctx, realm, "/wot/tanks/stats/", q, &env); err != nil {
+		return nil, err
+	}
+	if env.Status != "ok" {
+		return nil, fmt.Errorf("tanks/stats garage lookup failed")
+	}
+	items := env.Data[strconv.FormatInt(accountID, 10)]
+	tankIDs := make([]int, 0, len(items))
+	for _, item := range items {
+		if item.TankID > 0 && item.InGarage {
+			tankIDs = append(tankIDs, item.TankID)
+		}
+	}
+	return tankIDs, nil
+}

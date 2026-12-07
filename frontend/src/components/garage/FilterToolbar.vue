@@ -116,6 +116,31 @@
             </option>
           </select>
         </div>
+
+        <button
+          v-if="isAuthenticated"
+          type="button"
+          role="switch"
+          :aria-checked="filters.inGarageOnly"
+          class="h-7 px-2.5 rounded-lg text-[11px] transition inline-flex items-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+          :class="
+            filters.inGarageOnly
+              ? 'bg-white text-[#0b0b0c] font-semibold'
+              : 'bg-[#0b0b0c] hover:bg-[#17171b] text-zinc-200 hover:text-white font-medium'
+          "
+          @click="toggleInGarageOnly"
+        >
+          <span
+            class="w-6 h-3.5 rounded-full relative transition-colors shrink-0"
+            :class="filters.inGarageOnly ? 'bg-[#0b0b0c]/20' : 'bg-zinc-700'"
+          >
+            <span
+              class="absolute top-0.5 w-2.5 h-2.5 rounded-full transition-transform"
+              :class="filters.inGarageOnly ? 'left-3 bg-[#0b0b0c]' : 'left-0.5 bg-zinc-300'"
+            />
+          </span>
+          <span>In my garage</span>
+        </button>
       </div>
 
       <div class="flex items-center gap-2.5 ml-auto">
@@ -156,8 +181,10 @@
 import { computed } from 'vue'
 import ClassIcon from '@/components/layout/ClassIcon.vue'
 import { NATIONS, TIER_GRADES, TIER_META, TIER_ROMAN, VEHICLE_CLASSES } from '@/constants/wot'
+import { useAuth } from '@/composables/useAuth'
 import { useGarage } from '@/composables/useGarage'
 
+const { isAuthenticated, ensureGarageTanksLoaded } = useAuth()
 const { filters, filteredTanks, resetAllFilters } = useGarage()
 
 const hasActiveFilters = computed(
@@ -167,11 +194,17 @@ const hasActiveFilters = computed(
     filters.nation !== 'ALL' ||
     filters.status !== 'ALL' ||
     filters.rating !== 'ALL' ||
+    (isAuthenticated.value && filters.inGarageOnly) ||
     Boolean(filters.search && filters.search.trim())
 )
 
 function selectClass(classKey) {
   filters.classType = classKey
+}
+
+function toggleInGarageOnly() {
+  ensureGarageTanksLoaded()
+  filters.inGarageOnly = !filters.inGarageOnly
 }
 
 function handleServerFilterChange() {}

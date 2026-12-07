@@ -7,8 +7,11 @@ const AUTH_STORAGE_KEY = 'wot_garage_rater_auth_v1'
 
 const session = ref(null)
 const ownedTankIds = ref(new Set())
+const garageTankIds = ref(new Set())
 let ownedLoadedForAccount = 0
 let ownedFetchInFlight = null
+let garageLoadedForAccount = 0
+let garageFetchInFlight = null
 
 function extractNumericTankId(tankId) {
   const str = String(tankId || '')
@@ -41,6 +44,30 @@ async function fetchOwnedTanksForSession(s) {
   return ownedFetchInFlight
 }
 
+async function fetchGarageTanksForSession(s) {
+  if (!s?.accessToken || (!s?.accountId && !s?.nickname)) return
+  const sessionKey = s.accountId || s.nickname
+  if (garageLoadedForAccount === sessionKey) return
+  if (garageFetchInFlight) return garageFetchInFlight
+
+  garageFetchInFlight = (async () => {
+    try {
+      const api = useApi()
+      const res = await api.getGarageTankIds(s)
+      if (Array.isArray(res?.tankIds)) {
+        garageTankIds.value = new Set(res.tankIds.map(Number))
+        garageLoadedForAccount = sessionKey
+      }
+    } catch {
+      // Allow retry on next mount/toggle
+    } finally {
+      garageFetchInFlight = null
+    }
+  })()
+
+  return garageFetchInFlight
+}
+
 function persistSession(val) {
   try {
     if (val) {
@@ -65,6 +92,7 @@ export function loadSavedAuthSession() {
     }
     session.value = parsed
     fetchOwnedTanksForSession(parsed)
+    fetchGarageTanksForSession(parsed)
   } catch {
     // Ignore malformed auth cache
   }
@@ -98,6 +126,7 @@ export function useAuth() {
     session.value = next
     persistSession(next)
     fetchOwnedTanksForSession(next)
+    fetchGarageTanksForSession(next)
     return next
   }
 
@@ -115,11 +144,27 @@ export function useAuth() {
     return num !== null && ownedTankIds.value.has(num)
   }
 
+  function ensureGarageTanksLoaded() {
+    if (!isAuthenticated.value || !session.value) return
+    const sessionKey = session.value.accountId || session.value.nickname
+    if (garageLoadedForAccount !== sessionKey) {
+      fetchGarageTanksForSession(session.value)
+    }
+  }
+
+  function isInGarage(tankId) {
+    if (!isAuthenticated.value) return false
+    const num = extractNumericTankId(tankId)
+    return num !== null && garageTankIds.value.has(num)
+  }
+
   async function logout() {
     const current = session.value
     session.value = null
     ownedTankIds.value = new Set()
+    garageTankIds.value = new Set()
     ownedLoadedForAccount = 0
+    garageLoadedForAccount = 0
     persistSession(null)
     if (current?.accessToken) {
       await api.logoutAuth(current.realm, current.accessToken)
@@ -131,8 +176,11 @@ export function useAuth() {
     session,
     isAuthenticated,
     ownedTankIds,
+    garageTankIds,
     ownsTank,
+    isInGarage,
     ensureOwnedTanksLoaded,
+    ensureGarageTanksLoaded,
     loginWithWargaming,
     saveAuthFromCallback,
     logout

@@ -164,24 +164,40 @@ func (a *API) PostAuthLogout(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, map[string]string{"status": "ok"})
 }
 
-// GetAuthOwnedTanks handles GET /api/auth/owned-tanks.
-func (a *API) GetAuthOwnedTanks(w http.ResponseWriter, r *http.Request) {
+func (a *API) extractAuthContext(r *http.Request) (token string, accountID int64, realm string) {
 	authHeader := strings.TrimSpace(r.Header.Get("Authorization"))
-	token := ""
 	if strings.HasPrefix(strings.ToLower(authHeader), "bearer ") {
 		token = strings.TrimSpace(authHeader[7:])
 	}
-	accountID, _ := strconv.ParseInt(strings.TrimSpace(r.Header.Get("X-WG-Account-Id")), 10, 64)
+	accountID, _ = strconv.ParseInt(strings.TrimSpace(r.Header.Get("X-WG-Account-Id")), 10, 64)
 	nickname := strings.TrimSpace(r.Header.Get("X-WG-Nickname"))
-	realm := strings.TrimSpace(r.Header.Get("X-WG-Realm"))
+	realm = strings.TrimSpace(r.Header.Get("X-WG-Realm"))
 
 	if accountID <= 0 && nickname != "" {
 		if accounts, err := a.wgClient.SearchAccounts(r.Context(), realm, nickname, "exact", 1); err == nil && len(accounts) > 0 {
 			accountID = accounts[0].AccountID
 		}
 	}
+	return token, accountID, realm
+}
+
+// GetAuthOwnedTanks handles GET /api/auth/owned-tanks.
+func (a *API) GetAuthOwnedTanks(w http.ResponseWriter, r *http.Request) {
+	token, accountID, realm := a.extractAuthContext(r)
 
 	tankIDs, err := a.wgClient.FetchOwnedTankIDs(r.Context(), realm, accountID, token)
+	if err != nil {
+		writeError(w, http.StatusUnauthorized, err.Error())
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]any{"tankIds": tankIDs})
+}
+
+// GetAuthGarageTanks handles GET /api/auth/garage-tanks.
+func (a *API) GetAuthGarageTanks(w http.ResponseWriter, r *http.Request) {
+	token, accountID, realm := a.extractAuthContext(r)
+
+	tankIDs, err := a.wgClient.FetchGarageTankIDs(r.Context(), realm, accountID, token)
 	if err != nil {
 		writeError(w, http.StatusUnauthorized, err.Error())
 		return

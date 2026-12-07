@@ -68,6 +68,17 @@ export function useApi() {
       })
     },
 
+    getGarageTankIds({ accessToken, accountId, nickname = '', realm = 'eu' } = {}) {
+      return requestJson('/api/auth/garage-tanks', {
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+          'X-WG-Account-Id': String(accountId || ''),
+          'X-WG-Nickname': nickname || '',
+          'X-WG-Realm': realm
+        }
+      })
+    },
+
     getCalendarEntries({ from, to, type, realm } = {}) {
       const params = new URLSearchParams()
       if (from) params.set('from', from)
